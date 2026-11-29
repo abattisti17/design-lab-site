@@ -500,3 +500,6 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 .ui-check.done { color: var(--pencil); text-decoration: line-through; }
 .ui-check.done::before { background: var(--ink); }
 .ui-search { margin: var(--space-2) 0; padding: var(--space-1) var(--space-2); border: 1px solid var(--line-light); color: var(--pencil); }
+
+.hero blockquote { margin: 0 0 var(--space-4); padding-left: var(--space-4); border-left: 2px solid var(--pencil); font-size: var(--text-md, 1.125rem); }
+.hero blockquote small { display: block; margin-top: var(--space-2); font-size: var(--text-xs); }
