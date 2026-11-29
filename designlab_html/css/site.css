@@ -584,3 +584,6 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 .faq p { margin: var(--space-2) 0 0; color: var(--pencil); }
 .m-overrun { flex: 2.4; border: 1px solid var(--redline); border-left: 0; background: var(--hatch-red); }
 @media (min-width: 820px) { .phase-dd .cloud { right: 0; width: calc(12% + 12px); } }
+
+.stripe-badge{display:inline-block;margin-top:12px;line-height:0}
+.stripe-badge img{height:27px;width:auto}
