@@ -574,3 +574,12 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 .mail-from { display: flex; align-items: center; gap: 6px; }
 .mail-from .mark { width: 14px; height: 14px; }
 .lockup .mark, .mail-from .mark { background: none; padding: 0; }
+
+.faq details { border-top: var(--line); padding: var(--space-3) 0; }
+.faq details:last-child { border-bottom: var(--line); }
+.faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: var(--space-3); min-height: 32px; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-weight: 400; font-size: var(--text-lg); line-height: 1; }
+.faq details[open] summary::after { content: "\2212"; }
+.faq p { margin: var(--space-2) 0 0; color: var(--pencil); }
+.m-overrun { flex: 2.4; border: 1px solid var(--redline); border-left: 0; background: var(--hatch-red); }
