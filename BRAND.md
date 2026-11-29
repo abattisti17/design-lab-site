@@ -67,7 +67,7 @@ These are the defaults of generated sites:
 
 Products are endorsed brands: the product name leads, "by Design Lab" is a small endorsement. When a product moves to its own domain, drop the endorser from the header and keep it only in the footer.
 
-- **Lockup** (`.lockup`): mark + product name in `.wordmark` at `--text-lg`, then "by Design Lab" in `.endorser` (`--text-xs`, `--pencil`). Stacked below 576px. The whole lockup links to the product page. No header link out to the homepage on a sales page.
+- **Lockup** (`.lockup`): mark + product name in `.wordmark` at `--text-lg`, then "by Design Lab" in `.endorser` (`--text-xs`, `--pencil`). Stacked below 576px. Mark + product name link to the product page; "by Design Lab" links to the homepage (Rosso's call, Nov 29, 2026).
 - **Mark rules**: 32-unit grid, 2-unit strokes on odd coordinates so it stays crisp at 16px, ink only. Never red (red means over budget).
 - **Assets** per product in `assets/<product>/`: `favicon.svg`, `favicon-32.png`, `favicon-180.png`. Social image at `assets/img/og-<page>.png`, 1200x630.
 - **One descriptor per product**, used everywhere (footer, social image, page title, homepage card, structured data, Stripe).
@@ -79,4 +79,4 @@ Products are endorsed brands: the product name leads, "by Design Lab" is a small
 - Mark: a window elevation, one off-center mullion, a transom on the wider side, heavy sill line.
   `<svg viewBox="0 0 32 32"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg>`
 - Favicon: the mark, black on a white rounded square (`assets/mullion/`).
-- Page: designlab.fyi/architecture/. Stripe statement descriptor: DESIGNLAB MULLION.
+- Page: designlab.fyi/architecture/. Stripe statement descriptor: DESIGNLAB* MULLION.
