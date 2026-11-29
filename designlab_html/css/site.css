@@ -503,3 +503,62 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 
 .hero blockquote { margin: 0 0 var(--space-4); padding-left: var(--space-4); border-left: 2px solid var(--pencil); font-size: var(--text-md, 1.125rem); }
 .hero blockquote small { display: block; margin-top: var(--space-2); font-size: var(--text-xs); }
+
+/* === Visual pass (Nov 29) === */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); }
+.btn-sm { min-height: 44px; display: inline-flex; align-items: center; }
+#founding { scroll-margin-top: var(--space-8); }
+.hero .lead { color: var(--ink); }
+.cta p { font-size: var(--text-sm); }
+.hero .cta p { color: var(--ink); }
+.cta p a { display: inline-block; padding: var(--space-2) 0; }
+.hero blockquote { margin-top: var(--space-6); }
+
+.hero-grid { display: grid; gap: var(--space-7); }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: minmax(0,1fr) minmax(0,28rem); gap: var(--space-8); align-items: center; } }
+.mail-plate { margin: 0; border: var(--line); padding: var(--space-5) var(--space-4);
+  background-color: #F3F5F6;
+  background-image: linear-gradient(rgba(40,70,100,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(40,70,100,.07) 1px, transparent 1px);
+  background-size: 24px 24px; }
+@media (min-width: 768px) { .mail-plate { padding: var(--space-7) var(--space-6); } }
+.mail { max-width: 30rem; margin: 0 auto; background: var(--paper); border: var(--line); font-size: var(--text-xs); line-height: 1.45; }
+.mail-head { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-bottom: 2px solid var(--ink); }
+.mail-head > div { padding: var(--space-2) var(--space-3); }
+.mail-head > div + div { border-left: var(--line); }
+.mail-head .mail-subj { grid-column: 1 / -1; border-left: 0; border-top: var(--line); }
+.mail-head dt { font-size: var(--text-2xs); font-weight: 400; color: var(--pencil); }
+.mail-head dd { margin: 0; font-weight: 600; font-stretch: 108%; }
+.mail-subj dd { font-size: var(--text-sm); }
+.mail-body { padding: var(--space-4) var(--space-3) var(--space-3); }
+@media (min-width: 768px) { .mail-body { padding: var(--space-5); } }
+.mail-body > p { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+.mail-phase { padding: var(--space-3) 0; border-top: 1px solid var(--line-light); }
+.mail-meta { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-2); }
+.mail-meta b { font-size: var(--text-sm); font-stretch: 112%; }
+.mail-flag { font-weight: 600; }
+.is-over .mail-flag { color: var(--redline); }
+.mail-bar { position: relative; display: flex; height: 20px; }
+.mail-bar .fee { position: relative; border: var(--line); background: var(--paper); }
+.mail-bar .fee i { position: absolute; inset: 0 auto 0 0; background: var(--hatch); }
+.mail-bar .over { border: 1px solid var(--redline); border-left: 0; background: var(--hatch-red); }
+.mail-bar .cloud { top: -8px; bottom: -8px; right: -6px; width: calc(10.7% + 12px); height: auto; left: auto; }
+.mail-phase small { display: block; margin-top: var(--space-1); color: var(--pencil); font-size: var(--text-xs); }
+.mail-body .mail-rest { font-size: var(--text-xs); color: var(--pencil); padding-top: var(--space-3); border-top: 1px solid var(--line-light); margin: 0; }
+.mail-total { display: flex; justify-content: space-between; margin-top: var(--space-3); padding: var(--space-3) 0; border-top: var(--line); border-bottom: var(--line); font-weight: 600; }
+.mail-body .mail-reply { margin: var(--space-3) 0 0; font-size: var(--text-xs); color: var(--pencil); }
+
+/* Chart fix: keep the DD overrun inside DD's column on desktop */
+@media (min-width: 820px) {
+  .phase-dd .bar, .phase-dd .dim { margin-right: 12%; }
+  .phase-dd .cloud { left: auto; right: -8px; }
+  .phase-dd .markup { position: static; display: block; text-align: right; white-space: normal; padding: 0; background: none; }
+  .phase-cd .bar { border-left: var(--line); }
+}
+
+/* Founding block: pitch and button left, terms right on desktop */
+@media (min-width: 900px) {
+  .trace { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: var(--space-8); }
+  .trace h2, .trace > p, .trace .cta { grid-column: 1; }
+  .trace .terms { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
+  .trace .cta { align-self: end; }
+}
