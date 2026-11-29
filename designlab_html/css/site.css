@@ -562,3 +562,15 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
   .trace .terms { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
   .trace .cta { align-self: end; }
 }
+
+/* Mullion lockup (brand pass) */
+.lockup { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); text-decoration: none; }
+.lockup:hover { color: var(--ink); text-decoration: none; }
+.lockup .mark { width: 1.1em; height: 1.1em; flex: none; font-size: var(--text-lg); }
+.lockup .wordmark { font-size: var(--text-lg); }
+.lockup-text { display: flex; align-items: baseline; gap: var(--space-2); }
+.endorser { font-size: var(--text-xs); color: var(--pencil); font-weight: 400; }
+@media (max-width: 575.98px) { .lockup-text { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.15; } }
+.mail-from { display: flex; align-items: center; gap: 6px; }
+.mail-from .mark { width: 14px; height: 14px; }
+.lockup .mark, .mail-from .mark { background: none; padding: 0; }
