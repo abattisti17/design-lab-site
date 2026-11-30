@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phase fee calculator for architects | Mullion by Design Lab</title>
+  <meta name="description" content="Free calculator for architecture firms. Enter each phase's fee, hours logged and percent done to see which phases are on track, worth watching or need action." />
+  <link rel="canonical" href="https://designlab.fyi/tools/fee-check/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mullion by Design Lab" />
+  <meta property="og:url" content="https://designlab.fyi/tools/fee-check/" />
+  <meta property="og:title" content="Phase fee calculator for architects" />
+  <meta property="og:description" content="See which phases are on track, worth watching or need action. Free, no sign-up, nothing leaves your browser." />
+  <meta property="og:image" content="https://designlab.fyi/assets/img/og-architecture.png" />
+
+  <link rel="icon" href="/assets/mullion/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/mullion/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/mullion/favicon-180.png" />
+  <link rel="preload" href="../../assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="../../css/styles.css" rel="stylesheet" />
+  <link href="../../css/site.css" rel="stylesheet" />
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <span class="lockup"><a class="lockup-home" href="/architecture/" aria-label="Mullion home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg><span class="wordmark">Mullion</span></a><a class="endorser" href="/">by Design Lab</a></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="for-whom">Free tool for fixed-fee architecture firms</p>
+        <h1>Phase fee calculator</h1>
+        <p class="lead">Enter each phase's fee, the hours logged so far and how much of the work is done. You'll see which phases are on track, worth watching or need action. No sign-up, and nothing you type leaves your browser.</p>
+      </div>
+    </section>
+
+    <section class="block block-flush-top">
+      <div class="wrap">
+        <form class="calc" id="calc" novalidate>
+          <div class="calc-rate">
+            <label for="rate">Hourly rate <span class="pencil">(your billing rate, or salary cost times overhead if you want to see profit)</span></label>
+            <input id="rate" name="rate" type="number" inputmode="decimal" min="0" step="1" value="150" />
+          </div>
+
+          <table class="calc-table">
+            <caption class="visually-hidden">Phases</caption>
+            <thead>
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Phase fee ($)</th>
+                <th scope="col">Hours logged</th>
+                <th scope="col">% done</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+
+          <div class="cta">
+            <button type="button" class="btn btn-outline btn-sm" id="add">Add a phase</button>
+            <button type="button" class="btn btn-outline btn-sm" id="reset">Reset example</button>
+          </div>
+
+          <div class="calc-total" id="total" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="block block-flush-top">
+      <div class="wrap">
+        <div class="prose">
+          <h2>How the check works</h2>
+          <ul>
+            <li><strong>Spent</strong> = hours logged × hourly rate.</li>
+            <li><strong>Projected at finish</strong> = spent ÷ percent done. It assumes the rest of the phase goes at the same pace as the first part.</li>
+            <li><strong>On track</strong>: projected within 5% of the phase fee.</li>
+            <li><strong>Watch</strong>: projected 5% to 15% over.</li>
+            <li><strong>Act</strong>: projected more than 15% over, or the fee is already spent.</li>
+            <li><strong>Whole project</strong> counts phases that haven't started at their full fee.</li>
+          </ul>
+          <p>These thresholds are our own rule of thumb. Below about 20% done, projections swing a lot, so treat a warning as a reason to talk to the team.</p>
+          <p>The full method, with a worked example: <a href="/architecture/guides/phase-over-fee/">How to tell a project phase is going over its fee</a>.</p>
+          <p>Mullion by Design Lab runs this check for you every Monday from your timesheets. <a href="/architecture/">See Mullion</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-foot">
+    <div class="title-block">
+      <div class="tb-name"><span class="lockup"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg><span class="wordmark">Mullion</span></span><br><span class="pencil">The Monday fee check for architecture firms. By <a href="/">Design Lab</a>.</span></div>
+      <div><small>Office</small>Design Strategy Lab LLC<br>New York</div>
+      <div><small>Contact</small><a href="mailto:hello@designlab.fyi">hello@designlab.fyi</a><br><a href="/terms/">Terms</a></div>
+      <div><small>Privacy</small><a href="/privacy/">How your data is handled</a></div>
+      <div><small>Issued</small>2026</div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var MAX = 10;
+    var EXAMPLE = [
+      { name: "SD", fee: 12600, hours: 84, pct: 100 },
+      { name: "DD", fee: 16800, hours: 78.4, pct: 50 },
+      { name: "CD", fee: 33600, hours: 40, pct: 20 },
+      { name: "CA", fee: 21000, hours: 0, pct: 0 }
+    ];
+    var rows = document.getElementById("rows");
+    var rate = document.getElementById("rate");
+    var total = document.getElementById("total");
+    var addBtn = document.getElementById("add");
+    var money = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+    var num = function (el) { var v = parseFloat(el.value); return isFinite(v) && v >= 0 ? v : 0; };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var uid = 0;
+
+    function addRow(p) {
+      if (rows.rows.length >= MAX) return;
+      var id = "p" + (uid++);
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<th scope="row"><label class="visually-hidden" for="' + id + 'n">Phase name</label><input id="' + id + 'n" class="c-name" type="text" value="' + esc(p.name || "") + '" /></th>' +
+        '<td data-label="Phase fee ($)"><label class="visually-hidden" for="' + id + 'f">Phase fee</label><input id="' + id + 'f" class="c-fee" type="number" inputmode="decimal" min="0" value="' + (p.fee || "") + '" /></td>' +
+        '<td data-label="Hours logged"><label class="visually-hidden" for="' + id + 'h">Hours logged</label><input id="' + id + 'h" class="c-hours" type="number" inputmode="decimal" min="0" value="' + (p.hours || "") + '" /></td>' +
+        '<td data-label="% done"><label class="visually-hidden" for="' + id + 'p">Percent done</label><input id="' + id + 'p" class="c-pct" type="number" inputmode="decimal" min="0" max="100" value="' + (p.pct || "") + '" /></td>' +
+        '<td class="c-out" data-label="Result"></td>';
+      rows.appendChild(tr);
+      addBtn.disabled = rows.rows.length >= MAX;
+    }
+
+    // Returns {status, cls, line, proj, used, flag}
+    function check(fee, hrs, pct, r) {
+      var used = hrs * r, usedPct = used / fee * 100;
+      var line = Math.round(usedPct) + "% of fee spent";
+      var proj = pct > 0 ? used / (pct / 100) : Math.max(used, fee);
+      var over = proj / fee - 1;
+      var status, cls, flag = false;
+      if (usedPct > 100) { status = "Act"; cls = "is-over"; flag = true; line += ", already over by " + money(used - fee); }
+      else if (pct === 0 && hrs === 0) { status = "Not started"; cls = "is-ok"; }
+      else if (pct === 0) { status = "Add % done"; cls = "is-hot"; flag = true; line += ". Can't project without % done"; }
+      else if (over > 0.15) { status = "Act"; cls = "is-over"; flag = true; }
+      else if (over > 0.05) { status = "Watch"; cls = "is-hot"; flag = true; }
+      else { status = "On track"; cls = "is-ok"; }
+      if (pct > 0 && pct < 100 && usedPct <= 100) {
+        var diff = proj - fee;
+        line += ", projected " + (Math.abs(diff) < 1 ? "right on fee" : diff > 0 ? money(diff) + " over" : money(-diff) + " under");
+        if (flag && pct < 20) line += ". Early in the phase, so talk to the team before re-planning";
+      }
+      return { status: status, cls: cls, line: line, proj: proj, used: used, flag: flag };
+    }
+
+    function calc() {
+      var r = num(rate), tFee = 0, tUsed = 0, tProj = 0, flagged = 0;
+      if (!r) {
+        Array.prototype.forEach.call(rows.rows, function (tr) { var o = tr.querySelector(".c-out"); o.textContent = ""; o.className = "c-out"; });
+        total.innerHTML = "<b>Enter an hourly rate</b> to see results.";
+        return;
+      }
+      Array.prototype.forEach.call(rows.rows, function (tr) {
+        var fee = num(tr.querySelector(".c-fee")), hrs = num(tr.querySelector(".c-hours"));
+        var pct = Math.min(num(tr.querySelector(".c-pct")), 100);
+        var out = tr.querySelector(".c-out");
+        if (!fee) { out.textContent = "Enter a fee"; out.className = "c-out pencil"; return; }
+        var c = check(fee, hrs, pct, r);
+        if (c.flag) flagged++;
+        out.innerHTML = "<b>" + c.status + "</b><br><span>" + c.line + "</span>";
+        out.className = "c-out " + c.cls;
+        tFee += fee; tUsed += c.used; tProj += c.proj;
+      });
+      if (!tFee) { total.textContent = ""; return; }
+      var d = tProj - tFee;
+      total.innerHTML = "<b>Whole project:</b> " + Math.round(tUsed / tFee * 100) + "% of " + money(tFee) + " spent. " +
+        (Math.abs(d) < 1 ? "At the current pace it finishes right on fee." : "At the current pace it finishes about " + (d > 0 ? money(d) + " over fee." : money(-d) + " under fee.")) +
+        (flagged ? " " + flagged + " phase" + (flagged > 1 ? "s need" : " needs") + " a look." : "");
+    }
+
+    function load(list) { rows.innerHTML = ""; list.forEach(addRow); calc(); }
+    document.getElementById("calc").addEventListener("input", calc);
+    addBtn.addEventListener("click", function () { addRow({}); calc(); });
+    document.getElementById("reset").addEventListener("click", function () { rate.value = 150; load(EXAMPLE); });
+    window.feeCheck = check; // exposed for testing
+    load(EXAMPLE);
+  })();
+  </script>
+</body>
+</html>
