@@ -3,3 +3,7 @@ arch2-1,/architecture/,ARCH-v2-SALE,M1 page link,2026-12-03,Email 1 link to the 
 arch2-2,/architecture/,ARCH-v2-SALE,M2 page link,2026-12-03,Email 2 link to the Mullion page
 arch2-3,/architecture/,ARCH-v2-SALE,M3 page link,2026-12-03,Email 3 link to the Mullion page
 arch2-3-call,https://calendar.proton.me/bookings#ZeXGK9n2clESe2hDfISa7DX1Gpitlw_yBewjGOE4DZk=,ARCH-v2-SALE,M3 calendar link,2026-12-03,Email 3 link to book 15 min
+mullion-claim-top,https://buy.stripe.com/5kQ3cw1ye10Bdd9dULebu00,WEB-MULLION-v1,Hero Claim button,2026-12-03,Mullion page top CTA to Stripe deposit
+mullion-claim-bottom,https://buy.stripe.com/5kQ3cw1ye10Bdd9dULebu00,WEB-MULLION-v1,Founding section Claim button,2026-12-03,Mullion page bottom CTA to Stripe deposit
+mullion-call-top,https://calendar.proton.me/bookings#ZeXGK9n2clESe2hDfISa7DX1Gpitlw_yBewjGOE4DZk=,WEB-MULLION-v1,Hero Book 15 minutes link,2026-12-03,Mullion page top calendar link
+mullion-call-bottom,https://calendar.proton.me/bookings#ZeXGK9n2clESe2hDfISa7DX1Gpitlw_yBewjGOE4DZk=,WEB-MULLION-v1,Founding section Book 15 minutes link,2026-12-03,Mullion page bottom calendar link
