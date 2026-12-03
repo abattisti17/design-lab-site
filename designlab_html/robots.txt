@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /styleguide/
+Disallow: /go/
 Allow: /
 
 Sitemap: https://designlab.fyi/sitemap.xml

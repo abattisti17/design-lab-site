@@ -8,3 +8,6 @@ Source for designlab.fyi (Design Strategy Lab LLC).
 - Deploys only upload. Deleting a file here does not delete it on the server.
 
 Required repo secrets: `SFTP_HOST`, `SFTP_USERNAME`, `SFTP_PASSWORD`, `SFTP_PATH`.
+
+## Go links
+Tracking links for campaigns and experiments (`designlab.fyi/go/<slug>/`). Registry in `golinks.csv`, built by `tools/build_golinks.py`. How to add and read them: `GOLINKS.md`.

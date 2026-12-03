@@ -1,0 +1,5 @@
+slug,destination,experiment,step,created,notes
+arch2-1,/architecture/,ARCH-v2-SALE,M1 page link,2026-12-03,Email 1 link to the Mullion page
+arch2-2,/architecture/,ARCH-v2-SALE,M2 page link,2026-12-03,Email 2 link to the Mullion page
+arch2-3,/architecture/,ARCH-v2-SALE,M3 page link,2026-12-03,Email 3 link to the Mullion page
+arch2-3-call,https://calendar.proton.me/bookings#ZeXGK9n2clESe2hDfISa7DX1Gpitlw_yBewjGOE4DZk=,ARCH-v2-SALE,M3 calendar link,2026-12-03,Email 3 link to book 15 min
