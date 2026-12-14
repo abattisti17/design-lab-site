@@ -50,3 +50,17 @@ jobs:
           sshpass -p "${SFTP_PASSWORD}" scp -P 22212 -o StrictHostKeyChecking=no -o Compression=yes \
             -r designlab_html/. "${SFTP_USERNAME}@${SFTP_HOST}:${SFTP_PATH%/}/"
           echo "Done. Check https://designlab.fyi (hard refresh if you see the old version)."
+
+      - name: Tell Bing about the update (IndexNow)
+        # Pings IndexNow with every URL in sitemap.xml so Bing (and Yandex, Seznam, Naver)
+        # recrawl right away instead of relying on an old crawl. Key file: designlab_html/54d437619ecf0566caa9369b251e42b9.txt
+        # A failed ping never fails the deploy.
+        continue-on-error: true
+        run: |
+          KEY=54d437619ecf0566caa9369b251e42b9
+          URLS=$(grep -o '<loc>[^<]*</loc>' designlab_html/sitemap.xml | sed 's/<\/\?loc>//g' | python3 -c 'import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          BODY=$(printf '{"host":"designlab.fyi","key":"%s","keyLocation":"https://designlab.fyi/%s.txt","urlList":%s}' "$KEY" "$KEY" "$URLS")
+          echo "$BODY"
+          sleep 20
+          curl -sS -o /dev/null -w "IndexNow response: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
