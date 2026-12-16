@@ -10,6 +10,8 @@ name: Weekly search report
 # Runs every Monday, or manually from the Actions tab ("Run workflow").
 # Repo secrets (Settings > Secrets and variables > Actions):
 #   GSC_SERVICE_ACCOUNT_JSON  Google service account key (the whole JSON file)
+#   or GSC_OAUTH_CLIENT_ID, GSC_OAUTH_CLIENT_SECRET, GSC_OAUTH_REFRESH_TOKEN
+#                             sign in as your own Google account instead
 #   BING_WEBMASTER_API_KEY    Bing Webmaster Tools API key
 #   REPORTS_TOKEN             fine-grained GitHub token with Contents read and write
 #                             on the private reports repo only
@@ -75,6 +77,9 @@ jobs:
         if: steps.dest.outputs.ready == 'true'
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
           BING_SITE_URL: ${{ vars.BING_SITE_URL }}

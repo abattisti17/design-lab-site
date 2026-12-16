@@ -3,6 +3,10 @@
 Reads two optional secrets from the environment:
   GSC_SERVICE_ACCOUNT_JSON  the JSON key of a Google Cloud service account that
                             has been added as a user on the Search Console property
+  or, instead, signing in as the site owner's own Google account:
+  GSC_OAUTH_CLIENT_ID, GSC_OAUTH_CLIENT_SECRET, GSC_OAUTH_REFRESH_TOKEN
+                            an OAuth client and a refresh token for the
+                            webmasters.readonly scope. Used when all three are set.
   BING_WEBMASTER_API_KEY    the API key from Bing Webmaster Tools > Settings > API access
 
 Optional overrides (repo variables):
@@ -78,33 +82,64 @@ def change(now, before):
 
 def google_section(today):
     out = {"status": "skipped", "notes": []}
+    scope = ["https://www.googleapis.com/auth/webmasters.readonly"]
+    oauth = {k: os.environ.get(k, "").strip() for k in
+             ("GSC_OAUTH_CLIENT_ID", "GSC_OAUTH_CLIENT_SECRET", "GSC_OAUTH_REFRESH_TOKEN")}
     raw = os.environ.get("GSC_SERVICE_ACCOUNT_JSON", "").strip()
-    if not raw:
-        out["notes"].append("Not set up yet: the repo secret GSC_SERVICE_ACCOUNT_JSON is empty.")
-        return out
-    try:
-        info = json.loads(raw)
-        SECRETS.append(info.get("private_key", ""))
-        SECRETS.append(info.get("private_key_id", ""))
-    except ValueError:
-        out["status"] = "error"
-        out["notes"].append("GSC_SERVICE_ACCOUNT_JSON isn't valid JSON. Paste the whole downloaded key file into the secret.")
-        return out
 
-    try:
-        from google.oauth2 import service_account
-        from google.auth.transport.requests import AuthorizedSession
+    if all(oauth.values()):
+        SECRETS.extend([oauth["GSC_OAUTH_CLIENT_SECRET"], oauth["GSC_OAUTH_REFRESH_TOKEN"]])
+        try:
+            from google.oauth2.credentials import Credentials
+            from google.auth.transport.requests import AuthorizedSession, Request
 
-        creds = service_account.Credentials.from_service_account_info(
-            info, scopes=["https://www.googleapis.com/auth/webmasters.readonly"]
+            creds = Credentials(
+                None,
+                refresh_token=oauth["GSC_OAUTH_REFRESH_TOKEN"],
+                client_id=oauth["GSC_OAUTH_CLIENT_ID"],
+                client_secret=oauth["GSC_OAUTH_CLIENT_SECRET"],
+                token_uri="https://oauth2.googleapis.com/token",
+                scopes=scope,
+            )
+            creds.refresh(Request())
+            SECRETS.append(creds.token or "")
+            s = AuthorizedSession(creds)
+        except Exception as e:  # noqa: BLE001
+            out["status"] = "error"
+            out["notes"].append(
+                "Couldn't sign in with the Google OAuth secrets. The refresh token may have "
+                f"expired or been revoked; make a new one. Detail: {scrub(e)}"
+            )
+            return out
+        account = "your Google account"
+    elif raw:
+        try:
+            info = json.loads(raw)
+            SECRETS.append(info.get("private_key", ""))
+            SECRETS.append(info.get("private_key_id", ""))
+        except ValueError:
+            out["status"] = "error"
+            out["notes"].append("GSC_SERVICE_ACCOUNT_JSON isn't valid JSON. Paste the whole downloaded key file into the secret.")
+            return out
+        try:
+            from google.oauth2 import service_account
+            from google.auth.transport.requests import AuthorizedSession
+
+            creds = service_account.Credentials.from_service_account_info(info, scopes=scope)
+            s = AuthorizedSession(creds)
+        except Exception as e:  # noqa: BLE001
+            out["status"] = "error"
+            out["notes"].append(f"Couldn't sign in with the service account: {scrub(e)}")
+            return out
+        out["service_account"] = info.get("client_email", "")
+        account = out["service_account"]
+    else:
+        out["notes"].append(
+            "Not set up yet: add either GSC_SERVICE_ACCOUNT_JSON or the three "
+            "GSC_OAUTH_* secrets to the repo."
         )
-        s = AuthorizedSession(creds)
-    except Exception as e:  # noqa: BLE001
-        out["status"] = "error"
-        out["notes"].append(f"Couldn't sign in with the service account: {scrub(e)}")
         return out
 
-    out["service_account"] = info.get("client_email", "")
     base = "https://www.googleapis.com/webmasters/v3"
 
     # Which property can this account see?
@@ -131,8 +166,8 @@ def google_section(today):
     if not site:
         out["status"] = "error"
         out["notes"].append(
-            f"The key works, but {out['service_account']} hasn't been added as a user on the "
-            f"{DOMAIN} property in Search Console yet (or the property isn't verified)."
+            f"The sign-in works, but {account} can't see the {DOMAIN} property in "
+            "Search Console yet (it isn't a user there, or the property isn't verified)."
         )
         return out
     out["property"] = site
@@ -216,7 +251,8 @@ def bing_date(v):
     m = DATE_RE.search(str(v or ""))
     if not m:
         return None
-    return dt.datetime.fromtimestamp(int(m.group(1)) / 1000, tz=dt.timezone.utc).date()
+    d = dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc) + dt.timedelta(milliseconds=int(m.group(1)))
+    return d.date() if d.year > 1900 else None  # Bing uses 0001-01-01 for "never"
 
 
 def bing_section(today):
@@ -420,7 +456,8 @@ def render(today, g, b):
             if "error" in x:
                 L.append(f"- {short(x['url'])}: couldn't check ({x['error']})")
             else:
-                L.append(f"- {short(x['url'])}: last crawled {x['last_crawled'] or 'never'}, HTTP {x['http_status']}")
+                status = f", HTTP {x['http_status']}" if x.get("http_status") else ""
+                L.append(f"- {short(x['url'])}: last crawled {x['last_crawled'] or 'never'}{status}")
     L += [f"- {n}" for n in b["notes"]]
     L.append("")
     return "\n".join(L)
