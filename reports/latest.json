@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-16",
+  "google": {
+    "status": "skipped",
+    "notes": [
+      "Not set up yet: the repo secret GSC_SERVICE_ACCOUNT_JSON is empty."
+    ]
+  },
+  "bing": {
+    "status": "skipped",
+    "notes": [
+      "Not set up yet: the repo secret BING_WEBMASTER_API_KEY is empty."
+    ]
+  }
+}
