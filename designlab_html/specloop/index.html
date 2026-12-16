@@ -58,6 +58,21 @@
     .mail-list li { padding: var(--space-2) 0; border-bottom: 1px solid var(--line-light); }
     .joined { max-width: var(--measure); }
     .door-form[hidden], .joined[hidden] { display: none; }
+    /* Keep everything inside the viewport on phones */
+    body { overflow-x: clip; }
+    .hero-grid > *, .split > *, .features > li, .shot, .plate, .mail-plate { min-width: 0; }
+    .app, .app *, .mail, .mail * { min-width: 0; overflow-wrap: anywhere; }
+    .app .av, .app .mark, .mail .mark { overflow-wrap: normal; }
+    .app-title { flex-wrap: wrap; }
+    .app-title > span:last-child { white-space: normal; }
+    .app .ui-row .v { white-space: normal; text-align: right; }
+    .app { box-shadow: 4px 4px 0 var(--ink); }
+    @media (min-width: 768px) { .app, .mail-plate .mail { box-shadow: 6px 6px 0 var(--ink); } }
+    @media (max-width: 520px) {
+      .hero .plate, .features .plate, .mail-plate { padding: var(--space-5) var(--space-3); }
+      .mail-plate .mail { box-shadow: 4px 4px 0 var(--ink); }
+      .app-bar { gap: var(--space-2); }
+    }
     @media (max-width: 520px) { .app-body.has-side { grid-template-columns: minmax(0,1fr); } .app-side { display: none; } }
   </style>
 </head>
@@ -251,9 +266,9 @@
         <div class="split">
           <h2 id="join-title">Start with one project</h2>
           <div>
-            <p class="joined" id="joined" hidden><b>Thanks, request received.</b> I'll email you within a week to set up your first project. If you'd like to talk sooner, <a href="/go/spec1-call-bottom/">book 20 minutes</a>.</p>
+            <p class="joined" id="joined" hidden><b>Thanks, request received.</b> We'll email you within a week to set up your first project. If you'd like to talk sooner, <a href="/go/spec1-call-bottom/">book 20 minutes</a>.</p>
             <form class="door-form" id="join-form" method="post" action="/join/submit.php">
-              <p class="measure">Leave your work email and I'll set up your first project with you. Nothing else goes to this address.</p>
+              <p class="measure">Leave your work email and we'll set up your first project with you. We won't use it for anything else.</p>
               <label for="email">Work email</label>
               <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourfirm.com" />
               <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
@@ -281,7 +296,7 @@
         <div class="split">
           <h2 id="faq-title">Questions</h2>
           <div class="faq">
-            <details><summary>How do I get started?</summary><p>Request access with your work email. I'll set up your first project with you on a short call, using your spec and your team list.</p></details>
+            <details><summary>How do I get started?</summary><p>Request access with your work email. We set up your first project with you on a short call, using your spec and your team list.</p></details>
             <details><summary>Does it replace NBS, MasterSpec or Word?</summary><p>You draft in what you use today and bring the spec in once. From then on Specloop keeps the master copy and makes every change, so there's one version. You can export to Word or PDF any time.</p></details>
             <details><summary>Who is responsible for the spec?</summary><p>You are, as today. Specloop only accepts the kinds of change you allow, and you sign off every issued revision.</p></details>
             <details><summary>Do reviewers need an account?</summary><p>No. Engineers, the QS, the contractor and the client reply by email or send a marked-up PDF.</p></details>
@@ -295,9 +310,8 @@
       <div class="wrap">
         <div class="founder">
           <div>
-            <h2>Who's building this</h2>
-            <p>I'm Alessandro, a designer and UX researcher in New York. Specloop started with an architect describing how many people touch one spec before it goes out, and how much of their week went to chasing and merging comments.</p>
-            <a href="https://www.linkedin.com/in/alessandrojbattisti" target="_blank" rel="noopener">LinkedIn</a>
+            <h2>Why Specloop</h2>
+            <p>Specloop started with an architect describing how many people touch one spec before it goes out, and how much of the week goes to chasing and merging their comments. Specloop takes that loop off the architect's desk.</p>
           </div>
         </div>
       </div>
