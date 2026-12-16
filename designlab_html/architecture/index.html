@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mullion: the Monday fee check for architecture firms</title>
-  <meta name="description" content="Catch fee overruns in week 2. Every Monday, Mullion emails fixed-fee architecture firms the project phases losing money, in dollars." />
+  <title>Mullion: Automatic Time Tracking for Architecture Firms</title>
+  <meta name="description" content="Mullion is automatic time tracking for architecture firms. It logs hours by project and phase with no timesheets, warns you when a phase runs over its fee, and writes the additional services letter when a client asks for extra work." />
   <link rel="canonical" href="https://designlab.fyi/architecture/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mullion by Design Lab" />
   <meta property="og:url" content="https://designlab.fyi/architecture/" />
-  <meta property="og:title" content="Catch fee overruns in week 2." />
-  <meta property="og:description" content="Mullion is a weekly fee check for fixed-fee and phase-fee architecture firms of 1 to 20 people. No demo needed. Setup help if you want it." />
+  <meta property="og:title" content="No timesheets. No free work." />
+  <meta property="og:description" content="Mullion is automatic time tracking for architecture firms. It logs hours by project and phase with no timesheets, warns you when a phase runs over its fee, and writes the additional services letter when a client asks for extra work." />
   <meta property="og:image" content="https://designlab.fyi/assets/img/og-architecture.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -20,10 +20,217 @@
   <link rel="icon" href="/assets/mullion/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/assets/mullion/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/assets/mullion/favicon-180.png" />
-  <link rel="preload" href="../assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link href="../css/styles.css" rel="stylesheet" />
-  <link href="../css/site.css" rel="stylesheet" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Mullion", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://designlab.fyi/architecture/", "description": "Mullion is the Monday fee check for architecture firms. It emails you when a project phase is burning through its fee faster than the work is getting done.", "offers": {"@type": "Offer", "price": "49", "priceCurrency": "USD", "description": "Per firm per month at launch", "availability": "https://schema.org/PreOrder"}, "publisher": {"@type": "Organization", "name": "Design Lab", "legalName": "Design Strategy Lab LLC", "url": "https://designlab.fyi/"}}</script>
+  <link rel="preload" href="/assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="/css/styles.css" rel="stylesheet" />
+  <link href="/css/site.css" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Mullion",
+  "url": "https://designlab.fyi/architecture/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, macOS, Windows, iOS, Android",
+  "description": "Mullion is automatic time tracking for architecture firms. It logs hours by project and phase with no timesheets, warns you when a phase runs over its fee, and writes the additional services letter when a client asks for extra work.",
+  "audience": { "@type": "BusinessAudience", "audienceType": "Architecture and engineering firms of 1 to 20 people on fixed fees" },
+  "publisher": { "@type": "Organization", "name": "Design Lab", "legalName": "Design Strategy Lab LLC", "url": "https://designlab.fyi/" },
+  "offers": { "@type": "Offer", "price": "19", "priceCurrency": "USD", "description": "Per person per month. First month free." },
+  "featureList": [
+    "Automatic time tracking with no timesheets",
+    "Hours by project and phase from calendar, drawing files and email",
+    "Fee tracking by phase in dollars",
+    "Menu bar and phone timer widget",
+    "Scope creep alerts from client email",
+    "Additional services letters written for you",
+    "Imports history from Harvest, Toggl, Clockify and QuickBooks Time",
+    "Monday fee check email"
+  ],
+  "keywords": "automatic time tracking, time tracking for architects, timesheet software for architecture firms, fee tracking, project phases, scope creep, additional services, Harvest alternative"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do my staff still fill in timesheets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Mullion places hours from calendars, drawing file activity and email. Staff only fix a guess when it's wrong, with one tap in the widget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Mullion read?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calendar events, which drawing and project files are open and for how long, and the sender, recipients and subject of project email. It reads client email on projects you connect so it can spot extra work. It never edits your files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which time trackers can I bring over?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Harvest, Toggl Track, Clockify and QuickBooks Time, or any tracker that exports a CSV. Your history is matched to phases on day one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who sends the additional services letter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You do. Mullion writes the letter and prices the work from your past hours. You send it from your own email, edit it, or mark the work as free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if it puts hours on the wrong phase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tap the widget to change it. Mullion learns from each fix, and anything it can't place waits for you in the team's week."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about hourly projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mullion tracks hours on every project. Fee warnings and scope letters apply to fixed-fee phases, since hourly work gets billed anyway."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who sees my data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You, the people you add, and us, only to run Mullion for your firm. Staff see their own hours. See Privacy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I cancel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any time. No contract, and you can export your hours and fees whenever you like."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+    /* Page-only parts for the Mullion app screens. Tokens only. */
+    .shot { margin: 0; }
+    .shot figcaption { margin-top: var(--space-2); font-size: var(--text-2xs); color: var(--pencil); }
+    .app { width: 100%; background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-size: var(--text-2xs); line-height: 1.4; font-stretch: 100%; text-align: left; }
+    .app-bar { display: flex; align-items: center; gap: var(--space-3); background: var(--ink); color: var(--paper); padding: var(--space-2) var(--space-3); }
+    .app-brand { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-stretch: 112%; }
+    .app-brand .mark, .mstrip .mark, .widget .mark { width: 14px; height: 14px; flex: none; }
+    .app-crumb { color: var(--line-light); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .app-crumb b { color: var(--paper); font-weight: 600; }
+    .app-bar .av { margin-left: auto; border-color: var(--paper); background: var(--paper); color: var(--ink); }
+    .app-body { display: grid; }
+    .app-body.has-side { grid-template-columns: 8rem minmax(0,1fr); }
+    .app-side { border-right: var(--line); padding: var(--space-3) 0; display: flex; flex-direction: column; }
+    .app-side small { color: var(--pencil); padding: var(--space-2) var(--space-3) var(--space-1); }
+    .app-side span { display: flex; justify-content: space-between; gap: var(--space-2); padding: 6px var(--space-3); border-left: 3px solid transparent; }
+    .app-side span.on { border-left-color: var(--ink); font-weight: 650; background: var(--line-light); }
+    .app-side i { font-style: normal; font-weight: 700; color: var(--redline); }
+    .app-main { padding: var(--space-3); min-width: 0; }
+    .app-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-2); }
+    .app-title b { font-size: var(--text-xs); font-stretch: 108%; }
+    .app-title > span:last-child { margin-left: auto; color: var(--pencil); }
+    .app-tabs { display: flex; flex-wrap: wrap; gap: var(--space-3); border-bottom: var(--line); margin: 0 calc(-1 * var(--space-3)) var(--space-2); padding: 0 var(--space-3); }
+    .app-tabs span { padding: var(--space-1) 0; color: var(--pencil); }
+    .app-tabs span.on { color: var(--ink); font-weight: 650; border-bottom: 2px solid var(--ink); margin-bottom: -1px; }
+    .person { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+    .person > span { min-width: 0; }
+    .person b { display: block; font-weight: 600; }
+    .av { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border: var(--line); font-size: 10px; font-weight: 700; letter-spacing: 0; }
+    .av.me { background: var(--ink); color: var(--paper); }
+    .ui-btns { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .ui-btn.ghost { background: var(--paper); color: var(--ink); border: var(--line); }
+    .ui-barrow .ui-meta b { font-weight: 650; }
+    .ui-barrow .ui-sub { margin-top: 2px; }
+    .src { display: flex; height: 10px; border: var(--line); margin-top: var(--space-1); }
+    .src span { border-right: var(--line); }
+    .src span:last-child { border-right: 0; }
+    .src .s1 { background: var(--ink); }
+    .src .s2 { background: var(--hatch); }
+    .src .s3 { background: var(--paper); }
+    .src-key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-1); color: var(--pencil); }
+    .src-key i { display: inline-block; width: 9px; height: 9px; border: var(--line); margin-right: 4px; vertical-align: -1px; }
+    .src-key .s1 { background: var(--ink); } .src-key .s2 { background: var(--hatch); }
+    .flag { margin-top: var(--space-3); border: 1px solid var(--redline); padding: var(--space-2); }
+    .flag p { margin: 0 0 var(--space-1); }
+    .flag b { color: var(--redline); }
+    /* Scope creep */
+    .quote { border-left: 3px solid var(--line-light); padding: var(--space-1) var(--space-2); margin: var(--space-2) 0; }
+    .quote mark { background: none; color: inherit; border-bottom: 2px solid var(--redline); padding: 0; }
+    .scope-why { padding: var(--space-2) 0; border-top: 1px solid var(--line-light); }
+    .scope-why .ui-row { padding: 6px 0; }
+    .letter { border: var(--line); margin-top: var(--space-2); }
+    .letter-head { padding: var(--space-2); border-bottom: var(--line); }
+    .letter-head small { display: block; color: var(--pencil); }
+    .letter-body { padding: var(--space-2); }
+    .letter-body p { margin: 0 0 var(--space-2); }
+    .letter-line { display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-1) 0; border-top: var(--line); border-bottom: var(--line); margin-bottom: var(--space-2); font-weight: 650; }
+    /* Widgets */
+    .widgets { display: grid; gap: var(--space-5); width: 100%; align-items: start; }
+    @media (min-width: 640px) { .widgets { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); } }
+    .desk { min-width: 0; }
+    .mstrip { display: flex; justify-content: flex-end; align-items: center; gap: var(--space-3); background: var(--ink); color: var(--paper); padding: 4px var(--space-3); font-size: var(--text-2xs); font-weight: 600; }
+    .mstrip .now { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--paper); padding: 0 6px; }
+    .pop { margin: var(--space-2) var(--space-2) 0 auto; max-width: 17rem; background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-size: var(--text-2xs); line-height: 1.4; padding: var(--space-3); }
+    .pop-now small { color: var(--pencil); display: block; }
+    .pop-now b { display: block; font-size: var(--text-xs); font-stretch: 108%; }
+    .pop-time { font-size: var(--text-lg); font-weight: 700; font-stretch: 112%; font-variant-numeric: tabular-nums; margin: var(--space-1) 0; }
+    .pop .ui-btn { margin-top: var(--space-2); }
+    .pop-day { margin-top: var(--space-3); border-top: var(--line); }
+    .pop-day .ui-row { padding: 6px 0; }
+    .phone { width: 100%; max-width: 12.5rem; margin: 0 auto; border: 2px solid var(--ink); border-radius: var(--radius); padding: var(--space-4) var(--space-3) var(--space-5); background: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+    .phone-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-2); }
+    .phone-grid > i { aspect-ratio: 1; border: 1px solid var(--line-light); }
+    .widget { grid-column: 1 / -1; grid-row: span 2; aspect-ratio: auto; border: 2px solid var(--ink); padding: var(--space-2); font-size: var(--text-2xs); line-height: 1.3; display: flex; flex-direction: column; gap: 2px; }
+    .widget .w-top { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+    .widget .w-left { font-size: var(--text-md); font-weight: 700; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+    .widget .ui-bar { margin-top: 2px; }
+    .widget small { color: var(--pencil); }
+    /* Import */
+    .imp-src { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--space-2); margin-bottom: var(--space-3); }
+    .imp-src span { border: 1px solid var(--line-light); padding: var(--space-2); display: flex; justify-content: space-between; gap: var(--space-1); flex-wrap: wrap; }
+    .imp-src span.on { border: 2px solid var(--ink); font-weight: 650; }
+    .imp-src em { font-style: normal; color: var(--pencil); font-weight: 400; }
+    .big3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-2); margin-bottom: var(--space-2); }
+    .big3 div { border-top: var(--line); padding-top: var(--space-1); }
+    .big3 b { display: block; font-size: var(--text-md); font-stretch: 112%; font-variant-numeric: tabular-nums; }
+    .big3 small { color: var(--pencil); }
+    /* Week */
+    .week .ui-row { align-items: flex-start; }
+    .week .hrs { font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    /* Keep everything inside the viewport on phones */
+    body { overflow-x: clip; }
+    .shot, .plate, .app, .app *, .pop, .pop *, .phone *, .widgets > * { min-width: 0; }
+    .app, .pop, .phone { overflow-wrap: anywhere; }
+    .av, .mark, .hrs, .ui-tag { overflow-wrap: normal; }
+    .app .ui-row .v { white-space: normal; text-align: right; }
+    @media (min-width: 768px) { .app { box-shadow: 6px 6px 0 var(--ink); } }
+    @media (max-width: 520px) {
+      .plate { padding: var(--space-5) var(--space-3); }
+      .app-bar { gap: var(--space-2); }
+      .app-body.has-side { grid-template-columns: minmax(0,1fr); }
+      .app-side { display: none; }
+    }
+
+    .hero .shot .app { max-width: 30rem; margin: 0 auto; }
+    .features .widgets { grid-template-columns: minmax(0,1fr); }
+    .features .plate > .app { max-width: 26rem; margin: 0 auto; }
+    .joined { max-width: var(--measure); }
+    .door-form[hidden], .joined[hidden] { display: none; }
+    .hero-grid > *, .split > *, .features > li, .mail-plate { min-width: 0; }
+  </style>
 </head>
 <body>
   <a class="visually-hidden-focusable" href="#main">Skip to content</a>
@@ -31,7 +238,7 @@
   <header class="site-header">
     <div class="wrap">
       <span class="lockup"><a class="lockup-home" href="/architecture/" aria-label="Mullion home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg><span class="wordmark">Mullion</span></a><a class="endorser" href="/">by Design Lab</a></span>
-        <a class="btn btn-outline btn-sm" href="#founding">Founding access</a>
+      <a class="btn btn-outline btn-sm" href="#join">Request access</a>
     </div>
   </header>
 
@@ -41,20 +248,167 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="for-whom">For fixed-fee architecture firms of 1 to 20 people</p>
-            <h1>Catch fee overruns in week 2.</h1>
-            <p class="lead">Every Monday, Mullion checks phases for each project, and emails you the ones losing money, in dollars.</p>
+            <h1>No timesheets. No free work.</h1>
+            <p class="lead">Mullion is automatic time tracking for architecture firms. It logs every hour by project and phase from your calendar, drawing files and email, warns you when a phase runs over its fee, and writes the additional services letter when a client asks for work your fee doesn't cover.</p>
             <div class="cta">
-              <div class="cta-pay"><a class="btn btn-primary btn-block" href="/go/mullion-claim-top/">Claim 1 of 10 founding spots</a><a class="stripe-badge" href="https://stripe.com" rel="noopener" target="_blank"><img src="/assets/stripe/powered-by-stripe-black.svg" alt="Powered by Stripe" width="120" height="27"></a></div>
-              <p><b>$100, fully refundable.</b> Secure checkout by Stripe. Early access opens in February. Rather talk first? <a href="/go/mullion-call-top/">Book 15 minutes</a>.</p>
+              <div class="cta-pay"><a class="btn btn-primary btn-block" href="#join">Request access</a></div>
+              <p><b>Your first month is free.</b> No card needed. <a href="/go/mullion-call-top/">Or book 15 minutes to see it on your projects.</a></p>
             </div>
             <blockquote class="pencil measure">"Teams often over-design in early stages, planning to make up the deficit later. Then new issues come up late in design, and the team never catches back up."<br><small>A principal at a small architecture firm in Atlanta</small></blockquote>
           </div>
-          <figure class="mail-plate" aria-labelledby="mail-subj">
-            <div class="mail">
+          <figure class="shot"><div class="plate"><div class="app" role="img" aria-label="Mullion screen: fee by phase for Hudson St. residence, with hours worked out from calendar, files and email">
+  <div class="app-bar"><span class="app-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg>Mullion</span><span class="app-crumb">Marsh Vidal Architects / <b>Hudson St. residence</b></span><span class="av">AM</span></div>
+  <div class="app-body has-side">
+    <div class="app-side" aria-hidden="true">
+      <small>Projects</small>
+      <span class="on">Hudson St.</span>
+      <span>Elm Ave clinic <i>1</i></span>
+      <span>Pratt barn</span>
+      <small>Firm</small>
+      <span>Scope flags <i>2</i></span>
+      <span>Team week</span>
+      <span>Invoices</span>
+      <span>Imports</span>
+    </div>
+    <div class="app-main">
+      <div class="app-title"><b>Hudson St. residence</b><span>Fee $84,000</span></div>
+      <div class="app-tabs"><span class="on">Fee by phase</span><span>Hours</span><span>Scope</span><span>Invoices</span></div>
+      <div class="ui-barrow"><div class="ui-meta"><b>SD</b><span>Billed, $12,600</span></div><div class="ui-bar"><span class="fill" style="width:100%"></span></div></div>
+      <div class="ui-barrow"><div class="ui-meta"><b>DD</b><span class="red">$2,016 over fee</span></div><div class="ui-bar"><span class="fill over" style="width:100%"></span></div><span class="ui-sub">112% of $16,800 used</span></div>
+      <div class="ui-barrow"><div class="ui-meta"><b>CD</b><span>$21,840 left</span></div><div class="ui-bar"><span class="fill" style="width:35%"></span><span class="tick" style="left:38%"></span></div><span class="ui-sub">35% of fee used, 38% done. On pace.</span></div>
+      <div class="ui-barrow"><div class="ui-meta"><b>Bid and CA</b><span>Not started, $21,000</span></div><div class="ui-bar"></div></div>
+      <div class="ui-barrow"><div class="ui-meta"><b>Hours this week: 31.5</b><span>0 timesheets</span></div>
+        <div class="src" aria-hidden="true"><span class="s1" style="flex:19"></span><span class="s2" style="flex:8"></span><span class="s3" style="flex:4.5"></span></div>
+        <div class="src-key"><span><i class="s1"></i>Files 19 h</span><span><i class="s2"></i>Calendar 8 h</span><span><i></i>Email 4.5 h</span></div></div>
+      <div class="flag"><p><b>Outside the fee:</b> garage roof deck, asked by Ruth Hollis on Tuesday.</p><span>About 22 hours, $3,300. Letter ready.</span></div>
+      <div class="ui-btns"><span class="ui-btn">Send the letter</span><span class="ui-btn ghost">Bill CD at 38%</span></div>
+    </div>
+  </div>
+</div></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="split">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li><div><b>Bring your old tracker</b><span>Mullion reads your Harvest, Toggl, Clockify or QuickBooks Time history and matches it to phases, so you start with years of real numbers.</span></div></li>
+          <li><div><b>Add your fees</b><span>Each project's fee and phases, once. Or forward the signed agreement and Mullion reads the scope and what it leaves out.</span></div></li>
+          <li><div><b>Get back to work</b><span>Hours log themselves. You hear from Mullion when a phase runs over or a client asks for something extra.</span></div></li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top">
+      <div class="wrap">
+        <div class="split">
+        <h2>Why small firms lose money on fixed fees</h2>
+        <ul>
+          <li>Timesheets get filled in from memory on Friday, so nobody trusts the hours, and nobody compares them to the phase fee until the phase is over.</li>
+          <li>Clients ask for extras by email in the middle of a phase. Writing the additional services letter feels awkward, so the work gets done for free.</li>
+          <li>Monograph and BQE are built for 30-person firms. You shouldn't need a sales demo to see if a project is over its fee.</li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" aria-labelledby="what-title">
+      <div class="wrap">
+        <h2 id="what-title">What Mullion does</h2>
+        <ul class="features">
+          <li>
+            <div class="plate" aria-label="Screen: Mullion's menu bar and phone widgets"><div class="widgets" role="img" aria-label="Mullion widgets: a menu bar tracker on a laptop and a home screen widget on a phone">
+  <div class="desk">
+    <div class="mstrip"><span class="now"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg>Hudson St., CD</span><span>Tue 2:41 PM</span></div>
+    <div class="pop">
+      <div class="pop-now"><small>Mullion thinks you're on</small><b>Hudson St. residence, CD</b><small>From Revit activity on A-301 since 1:05 PM</small></div>
+      <div class="pop-time">1:36</div>
+      <div class="ui-row"><span>CD fee left</span><span class="v">$21,840</span></div>
+      <div class="ui-btns"><span class="ui-btn">That's right</span><span class="ui-btn ghost">Change</span></div>
+      <div class="pop-day">
+        <div class="ui-row"><span>9:00 Elm Ave clinic, DD<span class="ui-sub">Calendar: client call</span></span><span class="v">0:45</span></div>
+        <div class="ui-row"><span>10:00 Hudson St., CD<span class="ui-sub">Files: wall sections</span></span><span class="v">2:30</span></div>
+        <div class="ui-row total"><span>Today</span><span class="v">4:51</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="phone-grid">
+      <div class="widget"><span class="w-top"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg>Hudson St., CD</span><span class="w-left">$21,840 left</span><div class="ui-bar"><span class="fill" style="width:35%"></span></div><small>Today 4:51, tracked for you</small></div>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+</div></div>
+            <h3>A timer that runs itself</h3>
+            <p>The menu bar and phone widget work like Harvest or Toggl, minus the start button. They show the project and phase Mullion thinks you're on and the fee left. One tap fixes a wrong guess.</p>
+          </li>
+          <li>
+            <div class="plate" aria-label="Screen: a scope creep flag with the additional services letter"><div class="app" role="img" aria-label="Mullion screen: a client asks for a roof deck, Mullion flags it as outside the fee and writes the additional services letter">
+  <div class="app-bar"><span class="app-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg>Mullion</span><span class="app-crumb">Hudson St. residence / <b>Scope flags</b></span><span class="av">AM</span></div>
+  <div class="app-main">
+    <div class="app-title"><span class="ui-tag red">Outside the fee</span><b>Garage roof deck</b><span>Found 6 min after the email</span></div>
+    <div class="person"><span class="av">RH</span><span><b>Ruth Hollis, client</b><span class="ui-sub">Tue 9:14 AM, email</span></span></div>
+    <p class="quote">Love the new kitchen layout. <mark>Could you also add a roof deck over the garage? We'd like it in the permit set.</mark></p>
+    <div class="scope-why">
+      <div class="ui-row"><span>Your agreement</span><span class="v">Exhibit A, item 4 leaves out garage work</span></div>
+      <div class="ui-row"><span>Your last two decks</span><span class="v">18 h and 26 h</span></div>
+      <div class="ui-row total"><span>Additional service</span><span class="v">$3,300 fixed</span></div>
+    </div>
+    <div class="letter">
+      <div class="letter-head"><small>To Ruth Hollis</small><b>Hudson St.: additional service for the garage roof deck</b></div>
+      <div class="letter-body">
+        <p>Hi Ruth, we can add the roof deck. It sits outside our current agreement, so here is what it adds.</p>
+        <div class="letter-line"><span>Roof deck design and permit drawings</span><span>$3,300</span></div>
+        <p>Reply "approved" and we'll add it to the CD set this week.</p>
+      </div>
+    </div>
+    <div class="ui-btns"><span class="ui-btn">Send to Ruth</span><span class="ui-btn ghost">Edit</span><span class="ui-btn ghost">Do it free</span></div>
+  </div>
+</div></div>
+            <h3>Scope creep, billed the same day</h3>
+            <p>When a client email asks for work outside the agreement, Mullion flags it, prices it from your past hours and writes the additional services letter. You send it, edit it, or choose to do it free.</p>
+          </li>
+          <li>
+            <div class="plate" aria-label="Screen: importing time tracker history"><div class="app" role="img" aria-label="Mullion screen: bringing three years of Harvest history into Mullion and matching it to phases">
+  <div class="app-bar"><span class="app-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg>Mullion</span><span class="app-crumb">Marsh Vidal Architects / <b>Imports</b></span><span class="av">AM</span></div>
+  <div class="app-main">
+    <div class="app-title"><b>Bring your old tracker</b><span>Takes about 4 minutes</span></div>
+    <div class="imp-src"><span class="on">Harvest <em>Connected</em></span><span>Toggl Track</span><span>Clockify</span><span>QuickBooks Time</span></div>
+    <div class="big3"><div><b>3 yrs</b><small>of history</small></div><div><b>41</b><small>projects</small></div><div><b>18,402</b><small>hours</small></div></div>
+    <div class="ui-row"><span>Matched to phases<span class="ui-sub">From task names like "CDs" and "permit set"</span></span><span class="v">37 projects</span></div>
+    <div class="ui-row"><span>Need a look<span class="ui-sub">Tasks named "misc" and "admin"</span></span><span class="v"><span class="ui-tag">4</span></span></div>
+    <div class="ui-row"><span>Your real CD share<span class="ui-sub">Across 22 houses</span></span><span class="v">46% of fee</span></div>
+    <div class="ui-btns"><span class="ui-btn">Check 4 projects</span><span class="ui-btn ghost">Use these hours</span></div>
+  </div>
+</div></div>
+            <h3>Switch without losing your history</h3>
+            <p>Day one, Mullion imports your old tracker and shows what each phase really costs your firm, such as your true share of fee spent in CDs.</p>
+          </li>
+          <li>
+            <div class="plate" aria-label="Screen: the team's hours for the week"><div class="app week" role="img" aria-label="Mullion screen: the team's week, with hours by project and phase worked out for each person">
+  <div class="app-bar"><span class="app-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg>Mullion</span><span class="app-crumb">Marsh Vidal Architects / <b>Team week</b></span><span class="av">AM</span></div>
+  <div class="app-main">
+    <div class="app-title"><b>Week of Dec 7</b><span>Nothing to fill in</span></div>
+    <div class="ui-row"><span class="person"><span class="av me">AM</span><span><b>Ana Marsh</b><span class="ui-sub">Hudson CD 9, Elm Ave DD 14, business dev 8</span></span></span><span class="hrs">31 h</span></div>
+    <div class="ui-row"><span class="person"><span class="av">JV</span><span><b>Jon Vidal</b><span class="ui-sub">Elm Ave DD 26, Pratt barn SD 12</span></span></span><span class="hrs">38 h</span></div>
+    <div class="ui-row"><span class="person"><span class="av">PK</span><span><b>Priya Kaur</b><span class="ui-sub">Hudson CD 22.5, Pratt barn SD 11</span></span></span><span class="hrs">33.5 h</span></div>
+    <div class="ui-row"><span class="person"><span class="av">TB</span><span><b>Theo Brandt</b><span class="ui-sub">Elm Ave DD 35, plus 2 hours to place</span></span></span><span class="hrs">37 h</span></div>
+    <div class="ui-row total"><span>Firm</span><span class="hrs">139.5 h</span></div>
+    <div class="ui-btns"><span class="ui-btn">Looks right</span><span class="ui-btn ghost">Place Theo's 2 hours</span></div>
+  </div>
+</div></div>
+            <h3>The team's week, already done</h3>
+            <p>Each person's hours land on the right project and phase from their calendar, files and email. You confirm the week in one tap and only see the few hours Mullion couldn't place.</p>
+          </li>
+          <li>
+            <div class="mail-plate" aria-label="Screen: the Monday fee check email"><div class="mail">
               <dl class="mail-head">
                 <div><dt>From</dt><dd class="mail-from"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg>Mullion</dd></div>
                 <div><dt>Sent</dt><dd>Monday, 7:00 AM</dd></div>
-                <div class="mail-subj"><dt>Subject</dt><dd id="mail-subj">Hudson St. residence: DD is $2,016 over fee</dd></div>
+                <div class="mail-subj"><dt>Subject</dt><dd >Hudson St. residence: DD is $2,016 over fee</dd></div>
               </dl>
               <div class="mail-body">
                 <p>One phase needs a look this week.</p>
@@ -75,109 +429,58 @@
                 <div class="mail-total"><span>Next invoice</span><b>$9,240</b></div>
                 <p class="mail-reply">Ahead or behind schedule? Reply with a percent and it adjusts.</p>
               </div>
-            </div>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="block block-flush-top" aria-labelledby="how-title">
-      <div class="wrap">
-        <div class="split">
-        <h2 id="how-title">How it works</h2>
-        <ol class="steps">
-          <li><div><b>Enter your fees</b><span>Each project's fee and phase dates, once. We can do it together on a setup call.</span></div></li>
-          <li><div><b>Send your hours</b><span>Connect the time tracker you already use, or drop in a CSV export.</span></div></li>
-          <li><div><b>Get the email</b><span>It names the phases losing money and by how much. Ahead or behind schedule? Reply with a percent and it adjusts.</span></div></li>
-        </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="block block-flush-top" aria-labelledby="drawing-title">
-      <div class="wrap">
-        <figure class="drawing sheet">
-          <div class="sheet-frame">
-          <div class="fee-run" role="list" aria-label="Fee by phase for an example project">
-            <div class="phase" role="listitem" style="--share: 15">
-              <div class="dim"><span>$12,600</span></div>
-              <div class="bar"><div class="used full" style="width:100%"></div></div>
-              <div class="phase-label"><b>SD</b><span>Billed</span></div>
-            </div>
-            <div class="phase phase-dd" role="listitem" style="--share: 20">
-              <div class="dim"><span>$16,800</span></div>
-              <div class="bar"><div class="used full" style="width:100%"></div><div class="over" style="width:12%"></div></div>
-              <div class="cloud" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M7.0,7.0 A7,7 0 0 1 21.3,7.0 A7,7 0 0 1 35.7,7.0 A7,7 0 0 1 50.0,7.0 A7,7 0 0 1 64.3,7.0 A7,7 0 0 1 78.7,7.0 A7,7 0 0 1 93.0,7.0 A7,7 0 0 1 93.0,21.3 A7,7 0 0 1 93.0,35.7 A7,7 0 0 1 93.0,50.0 A7,7 0 0 1 93.0,64.3 A7,7 0 0 1 93.0,78.7 A7,7 0 0 1 93.0,93.0 A7,7 0 0 1 78.7,93.0 A7,7 0 0 1 64.3,93.0 A7,7 0 0 1 50.0,93.0 A7,7 0 0 1 35.7,93.0 A7,7 0 0 1 21.3,93.0 A7,7 0 0 1 7.0,93.0 A7,7 0 0 1 7.0,78.7 A7,7 0 0 1 7.0,64.3 A7,7 0 0 1 7.0,50.0 A7,7 0 0 1 7.0,35.7 A7,7 0 0 1 7.0,21.3 A7,7 0 0 1 7.0,7.0"/></svg></div>
-              <div class="phase-label"><b>DD</b><span>112% used</span></div>
-              <span class="markup">Over fee by $2,016</span>
-            </div>
-            <div class="phase phase-cd" role="listitem" style="--share: 40">
-              <div class="dim"><span>$33,600</span></div>
-              <div class="bar"><div class="used" style="width:35%"></div></div>
-              <div class="phase-label"><b>CD</b><span>35% used</span></div>
-            </div>
-            <div class="phase phase-bid" role="listitem" style="--share: 5">
-              <div class="dim"><span>$4,200</span></div>
-              <div class="bar"></div>
-              <div class="phase-label"><b>Bid</b><span>Not started</span></div>
-            </div>
-            <div class="phase" role="listitem" style="--share: 20">
-              <div class="dim"><span>$16,800</span></div>
-              <div class="bar"></div>
-              <div class="phase-label"><b>CA</b><span>Not started</span></div>
-            </div>
-          </div>
-          <div class="sheet-foot">
-            <ul class="legend" aria-label="Key">
-              <li><i class="k-used"></i>Fee used</li>
-              <li><i></i>Remaining</li>
-              <li><i class="k-over"></i>Over fee</li>
-            </ul>
-            <dl class="sheet-tb">
-              <div class="tb-project"><dt>Project</dt><dd id="drawing-title">Hudson St. residence</dd></div>
-              <div><dt>Drawing</dt><dd>Fee by phase</dd></div>
-              <div><dt>Total fee</dt><dd>$84,000</dd></div>
-              <div><dt>Next invoice</dt><dd>$9,240</dd></div>
-              <div><dt>Sheet</dt><dd>F-101</dd></div>
-            </dl>
-          </div>
-          </div>
-        </figure>
-        <p class="concept-note">Behind the email: the full fee picture for one project. DD is $2,016 over its fee. CD is on pace.</p>
-      </div>
-    </section>
-
-    <section class="block block-flush-top">
-      <div class="wrap">
-        <div class="split">
-        <h2>Why small firms lose money on fixed fees</h2>
-        <ul>
-          <li>Nobody compares hours to the phase fee until the phase is over. By then the money's gone.</li>
-          <li>Monograph and BQE are built for 30-person firms. You shouldn't need a sales demo to see if a project is over budget.</li>
+            </div></div>
+            <h3>The Monday fee check</h3>
+            <p>Every Monday, Mullion emails you the phases losing money, in dollars, and what to bill next. Ahead or behind schedule? Reply with a percent and it adjusts.</p>
+          </li>
         </ul>
-        </div>
       </div>
     </section>
 
-    <section class="block block-flush-top" id="founding">
+    <section class="block block-flush-top" id="pricing">
       <div class="wrap">
         <div class="trace">
-          <h2>Founding access</h2>
-          <p class="measure">The first 10 firms get founding pricing and a direct line to me. You decide what Mullion does next.</p>
+          <h2>Pricing</h2>
+          <p class="measure">One price for everything above. It replaces your time tracker and your fee spreadsheet.</p>
           <ul class="terms">
-            <li><b>$49 a month per firm</b> at launch, any team size</li>
-            <li><b>Price locked</b> for 1 year</li>
-            <li><b>$100 deposit now</b>, credited to your bill</li>
-            <li><b>Early access</b> opens in February</li>
-            <li><b>Optional setup call</b> to load your projects</li>
-            <li><b>Billing starts</b> 30 days after your account is set up</li>
-            <li><b>Full refund</b> any time before launch, no questions asked</li>
-            <li><b>Automatic refund</b> if early access hasn't opened by March 31, 2027</li>
-            <li><b>10 spots</b></li>
+            <li><b>$19 a month per person</b>, billed monthly</li>
+            <li><b>First month free</b>, no card needed</li>
+            <li><b>Setup call</b> to load your projects and import your tracker</li>
+            <li><b>Cancel any time</b>, no contract</li>
           </ul>
           <div class="cta">
-            <div class="cta-pay"><a class="btn btn-primary btn-block" href="/go/mullion-claim-bottom/">Claim 1 of 10 founding spots</a><a class="stripe-badge" href="https://stripe.com" rel="noopener" target="_blank"><img src="/assets/stripe/powered-by-stripe-black.svg" alt="Powered by Stripe" width="120" height="27"></a></div>
-            <p><b>Secure checkout by Stripe.</b> Rather talk first? <a href="/go/mullion-call-bottom/">Book 15 minutes</a> or email <a href="mailto:hello@designlab.fyi">hello@designlab.fyi</a>. <a href="/terms/">Terms</a></p>
+            <div class="cta-pay"><a class="btn btn-primary btn-block" href="#join">Request access</a></div>
+            <p>Rather talk first? <a href="/go/mullion-call-bottom/">Book 15 minutes</a> or email <a href="mailto:hello@designlab.fyi">hello@designlab.fyi</a>. <a href="/terms/">Terms</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" id="join" aria-labelledby="join-title">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="join-title">Start with your next project</h2>
+          <div>
+            <p class="joined" id="joined" hidden><b>Thanks, request received.</b> We'll email you within a week to set up your firm. If you'd like to talk sooner, <a href="/go/mullion-call-bottom/">book 15 minutes</a>.</p>
+            <form class="door-form" id="join-form" method="post" action="/join/submit.php">
+              <p class="measure">Leave your work email and we'll set up Mullion with you, including your tracker history. We won't use it for anything else.</p>
+              <label for="email">Work email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourfirm.com" />
+              <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+              <input type="hidden" name="page" value="mullion" />
+              <input type="hidden" name="cohort" value="arch" />
+              <input type="hidden" name="test" value="mullion-v2" />
+              <input type="hidden" name="variant" value="a" />
+              <input type="hidden" name="return" value="/architecture/" />
+              <input type="hidden" name="utm_source" value="" />
+              <input type="hidden" name="utm_medium" value="" />
+              <input type="hidden" name="utm_campaign" value="" />
+              <input type="hidden" name="ref" value="" />
+              <input type="hidden" name="t" value="" />
+              <p class="form-error" id="join-error" role="alert" hidden></p>
+              <button class="btn btn-primary btn-block" type="submit">Request access</button>
+              <p class="fine">We'll only use your email for Mullion. <a href="/privacy/">Privacy</a></p>
+            </form>
           </div>
         </div>
       </div>
@@ -186,28 +489,16 @@
     <section class="block block-flush-top" aria-labelledby="faq-title">
       <div class="wrap">
         <div class="split">
-        <h2 id="faq-title">Questions</h2>
-        <div class="faq">
-          <details><summary>Who sees my fee data?</summary><p>You and me. It's used to run Mullion for your firm and nothing else. See <a href="/privacy/">Privacy</a>.</p></details>
-          <details><summary>Which time trackers does it work with?</summary><p>Harvest, QuickBooks Time and Clockify, or anything that exports a CSV.</p></details>
-          <details><summary>What do I have to do each week?</summary><p>Nothing, unless a phase is ahead or behind schedule. Then reply to the email with a percent.</p></details>
-          <details><summary>What about hourly projects?</summary><p>Mullion watches fixed-fee phases. Hourly phases are left out, since every hour gets billed.</p></details>
-          <details><summary>What happens to my $100?</summary><p>It's credited to your bill. Full refund any time before launch, and an automatic refund if early access hasn't opened by March 31, 2027.</p></details>
-          <details><summary>Can I cancel?</summary><p>Any time. No contract, and any unused part of your deposit comes back to you. <a href="/terms/">Terms</a></p></details>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block block-flush-top">
-      <div class="wrap">
-        <div class="founder">
-          <!-- TODO: Rosso. Add a square photo (assets/img/founder.jpg, 400px+) and restore: <img src="../assets/img/founder.jpg" alt="Alessandro, who is building Mullion" width="120" height="120" /> -->
-          <div>
-            <h2>Who's building this</h2>
-            
-            <p>I'm Alessandro, a designer and UX researcher in New York. I've spent the last few months talking to small-firm principals about fees. Mullion came out of those conversations.</p>
-            <a href="https://www.linkedin.com/in/alessandrojbattisti" target="_blank" rel="noopener">LinkedIn</a>
+          <h2 id="faq-title">Questions</h2>
+          <div class="faq">
+            <details><summary>Do my staff still fill in timesheets?</summary><p>No. Mullion places hours from calendars, drawing file activity and email. Staff only fix a guess when it's wrong, with one tap in the widget.</p></details>
+            <details><summary>What does Mullion read?</summary><p>Calendar events, which drawing and project files are open and for how long, and the sender, recipients and subject of project email. It reads client email on projects you connect so it can spot extra work. It never edits your files.</p></details>
+            <details><summary>Which time trackers can I bring over?</summary><p>Harvest, Toggl Track, Clockify and QuickBooks Time, or any tracker that exports a CSV. Your history is matched to phases on day one.</p></details>
+            <details><summary>Who sends the additional services letter?</summary><p>You do. Mullion writes the letter and prices the work from your past hours. You send it from your own email, edit it, or mark the work as free.</p></details>
+            <details><summary>What if it puts hours on the wrong phase?</summary><p>Tap the widget to change it. Mullion learns from each fix, and anything it can't place waits for you in the team's week.</p></details>
+            <details><summary>What about hourly projects?</summary><p>Mullion tracks hours on every project. Fee warnings and scope letters apply to fixed-fee phases, since hourly work gets billed anyway.</p></details>
+            <details><summary>Who sees my data?</summary><p>You, the people you add, and us, only to run Mullion for your firm. Staff see their own hours. See <a href="/privacy/">Privacy</a>.</p></details>
+            <details><summary>Can I cancel?</summary><p>Any time. No contract, and you can export your hours and fees whenever you like.</p></details>
           </div>
         </div>
       </div>
@@ -216,12 +507,33 @@
 
   <footer class="wrap site-foot">
     <div class="title-block">
-      <div class="tb-name"><span class="lockup"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg><span class="wordmark">Mullion</span></span><br><span class="pencil">The Monday fee check for architecture firms. By <a href="/">Design Lab</a>.</span></div>
+      <div class="tb-name"><span class="lockup"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg><span class="wordmark">Mullion</span></span><br><span class="pencil">Automatic time and fee tracking for architecture firms. By <a href="/">Design Lab</a>.</span></div>
       <div><small>Office</small>Design Strategy Lab LLC<br>New York</div>
       <div><small>Contact</small><a href="mailto:hello@designlab.fyi">hello@designlab.fyi</a><br><a href="/terms/">Terms</a></div>
       <div><small>Privacy</small><a href="/privacy/">How your data is handled</a></div>
       <div><small>Issued</small>2026</div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var f = document.getElementById('join-form');
+      if (!f) return;
+      f.t.value = Date.now();
+      var q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) f[k].value = q.get(k); });
+      if (document.referrer && document.referrer.indexOf(location.host) === -1) f.ref.value = document.referrer;
+      if (q.get('joined') === '1') {
+        f.hidden = true;
+        document.getElementById('joined').hidden = false;
+      }
+      var err = q.get('error');
+      if (err) {
+        var box = document.getElementById('join-error');
+        box.textContent = err === 'email' ? 'That email address doesn\'t look right. Please check it and try again.' : 'Something went wrong on our end. Please try again, or email hello@designlab.fyi.';
+        box.hidden = false;
+      }
+    })();
+  </script>
 </body>
 </html>
