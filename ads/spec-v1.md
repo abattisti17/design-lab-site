@@ -1,6 +1,6 @@
 # SPEC-v1: search ads test for Specloop (draft, nothing is running)
 
-Specloop is a sacrificial concept: an agent that runs every review round on a project's spec. The product isn't built. This test asks one thing: will project architects and spec writers leave an email or book a call for it?
+Specloop is a sacrificial concept: an agent that runs every review round on a project's spec. This test asks one thing: will project architects and spec writers leave an email or book a call for it?
 
 - Page: `https://designlab.fyi/specloop/` (noindex, not in `sitemap.xml`)
 - No ad account, budget or spend is set up. This file is the draft for when you decide to run it.
@@ -43,14 +43,14 @@ Specloop is a sacrificial concept: an agent that runs every review round on a pr
 ## Ad A (the agent)
 
 - Headlines: AI Agent for Spec Reviews | Stop Chasing Spec Comments | One Spec, Every Consultant
-- Descriptions: Specloop sends consultants their sections, chases late replies and merges comments. / You only see the conflicts. Free on one live project during the 2027 pilot.
+- Descriptions: Specloop sends consultants their sections, chases late replies and merges comments. / You only see the conflicts. Your first project is free, no card needed.
 
 ## Ad B (the conflicts)
 
 - Headlines: Catch Conflicts Before Bids | Every Change Priced by Your QS | Change Log on Every Revision
-- Descriptions: When the contractor's swap breaks the fire rating, you hear first, with the cost. / Join the pilot: an agent that runs spec review rounds for architects. No card needed.
+- Descriptions: When the contractor's swap breaks the fire rating, you hear first, with the cost. / An agent that runs spec review rounds for architects. First project free.
 
 ## Ad C (bids and tenders)
 
 - Headlines: Bidder Questions, Answered | Addenda Drafted From Your Spec | Spec Q&A During Bidding
-- Descriptions: Specloop answers bidder questions from your spec and drafts the addendum for sign-off. / For architects running bids or tenders with many consultants. Join the 2027 pilot.
+- Descriptions: Specloop answers bidder questions from your spec and drafts the addendum for sign-off. / For architects running bids or tenders with many consultants. First project free.
