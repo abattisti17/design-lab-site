@@ -1,7 +1,7 @@
 name: Weekly search report
 
 # Pulls Google Search Console and Bing Webmaster Tools numbers for designlab.fyi
-# and saves a short report to a separate PRIVATE repo (default: <owner>/search-reports,
+# and saves a short report to a separate PRIVATE repo (default: <owner>/design-lab-search-reports,
 # files reports/latest.md, reports/latest.json and one dated copy per run).
 #
 # This repo is public, so its Actions logs and summaries are public too. The job
@@ -35,7 +35,7 @@ jobs:
   report:
     runs-on: ubuntu-latest
     env:
-      REPORTS_REPO: ${{ vars.REPORTS_REPO || format('{0}/search-reports', github.repository_owner) }}
+      REPORTS_REPO: ${{ vars.REPORTS_REPO || format('{0}/design-lab-search-reports', github.repository_owner) }}
     steps:
       - name: Check where the report goes
         id: dest
