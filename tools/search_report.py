@@ -13,7 +13,8 @@ If a secret is missing or a call fails, that part of the report says so and the
 rest still runs. The script never fails the job and never prints a key.
 
 Writes report.md and report.json into the folder given as the first argument
-(default: search-report-out/).
+(default: search-report-out/). It prints only a status line, never numbers,
+because the site repo and its Actions logs are public.
 
 Usage:  python3 tools/search_report.py [out_dir]
 """
@@ -441,7 +442,8 @@ def main():
     data = scrub(json.dumps({"date": today.isoformat(), "google": g, "bing": b}, indent=2, default=str))
     (out_dir / "report.md").write_text(md)
     (out_dir / "report.json").write_text(data + "\n")
-    print(md)
+    # The site repo is public, so its Actions logs are too: print status only, never numbers.
+    print(f"Report written. Google: {g.get('status')}. Bing: {b.get('status')}.")
 
 
 if __name__ == "__main__":

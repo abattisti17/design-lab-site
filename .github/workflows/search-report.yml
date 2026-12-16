@@ -1,14 +1,20 @@
 name: Weekly search report
 
 # Pulls Google Search Console and Bing Webmaster Tools numbers for designlab.fyi
-# and saves a short report on the search-reports branch (reports/latest.md, plus
-# one dated copy per run). It also shows the report on the run's summary page.
+# and saves a short report to a separate PRIVATE repo (default: <owner>/search-reports,
+# files reports/latest.md, reports/latest.json and one dated copy per run).
+#
+# This repo is public, so its Actions logs and summaries are public too. The job
+# never prints the numbers, never writes a summary and never uploads artifacts.
 #
 # Runs every Monday, or manually from the Actions tab ("Run workflow").
-# Needs two repo secrets (Settings > Secrets and variables > Actions):
+# Repo secrets (Settings > Secrets and variables > Actions):
 #   GSC_SERVICE_ACCOUNT_JSON  Google service account key (the whole JSON file)
 #   BING_WEBMASTER_API_KEY    Bing Webmaster Tools API key
-# Either one can be missing: that part of the report just says it isn't set up.
+#   REPORTS_TOKEN             fine-grained GitHub token with Contents read and write
+#                             on the private reports repo only
+# Optional repo variable REPORTS_REPO (owner/name) if the private repo has another name.
+# Without REPORTS_TOKEN the job stops early and saves nothing.
 # This workflow never touches designlab_html/, so it never deploys the site.
 
 on:
@@ -19,7 +25,7 @@ on:
     branches: [ search-report ]   # TEMP: plumbing test, removed before merge
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: search-report
@@ -28,46 +34,69 @@ concurrency:
 jobs:
   report:
     runs-on: ubuntu-latest
+    env:
+      REPORTS_REPO: ${{ vars.REPORTS_REPO || format('{0}/search-reports', github.repository_owner) }}
     steps:
+      - name: Check where the report goes
+        id: dest
+        env:
+          REPORTS_TOKEN: ${{ secrets.REPORTS_TOKEN }}
+        run: |
+          if [ -z "$REPORTS_TOKEN" ]; then
+            echo "::warning::REPORTS_TOKEN isn't set, so there's nowhere private to save the report. Nothing was pulled or saved."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          INFO=$(curl -sS -H "Authorization: Bearer ${REPORTS_TOKEN}" "https://api.github.com/repos/${REPORTS_REPO}")
+          PRIVATE=$(printf '%s' "$INFO" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("private"))')
+          if [ "$PRIVATE" != "True" ]; then
+            echo "::error::Can't reach ${REPORTS_REPO} as a private repo with REPORTS_TOKEN. Nothing was pulled or saved."
+            exit 1
+          fi
+          BRANCH=$(printf '%s' "$INFO" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("default_branch") or "main")')
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
       - name: Checkout
+        if: steps.dest.outputs.ready == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Python
+        if: steps.dest.outputs.ready == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install libraries
+        if: steps.dest.outputs.ready == 'true'
         run: python -m pip install --quiet google-auth requests
 
       - name: Build report
+        if: steps.dest.outputs.ready == 'true'
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
           BING_SITE_URL: ${{ vars.BING_SITE_URL }}
-        run: |
-          python tools/search_report.py "$RUNNER_TEMP/out"
-          cat "$RUNNER_TEMP/out/report.md" >> "$GITHUB_STEP_SUMMARY"
+        run: python tools/search_report.py "$RUNNER_TEMP/out"
 
-      - name: Save to the search-reports branch
+      - name: Save to the private reports repo
+        if: steps.dest.outputs.ready == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          REPORTS_TOKEN: ${{ secrets.REPORTS_TOKEN }}
+          BRANCH: ${{ steps.dest.outputs.branch }}
         run: |
           DAY=$(date -u +%F)
-          WORK="$RUNNER_TEMP/reports-branch"
+          WORK="$RUNNER_TEMP/reports-repo"
           mkdir -p "$WORK" && cd "$WORK"
           git init -q
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          if git fetch -q --depth 1 origin search-reports; then
-            git checkout -q -b search-reports FETCH_HEAD
+          git remote add origin "https://x-access-token:${REPORTS_TOKEN}@github.com/${REPORTS_REPO}.git"
+          if git fetch -q --depth 1 origin "$BRANCH" 2>/dev/null; then
+            git checkout -q -b "$BRANCH" FETCH_HEAD
           else
-            git checkout -q --orphan search-reports
-            printf '%s\n' "# Search reports" "" \
-              "Written by the Weekly search report workflow on main. Newest: reports/latest.md and reports/latest.json." \
-              "Dated copies: reports/YYYY-MM-DD.md. Don't merge this branch into main." > README.md
+            git checkout -q -b "$BRANCH"
           fi
           mkdir -p reports
           cp "$RUNNER_TEMP/out/report.md" reports/latest.md
@@ -75,5 +104,5 @@ jobs:
           cp "$RUNNER_TEMP/out/report.md" "reports/$DAY.md"
           git add -A
           git commit -q -m "Search report $DAY" || { echo "No changes"; exit 0; }
-          git push -q origin search-reports
-          echo "Saved reports/latest.md on the search-reports branch."
+          git push -q origin "HEAD:$BRANCH"
+          echo "Saved the report in the private reports repo."
