@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Specloop: the agent that runs your spec reviews</title>
+  <meta name="description" content="Specloop sends each consultant their spec sections, chases late reviewers, merges every comment, prices changes with your QS and issues the next revision with a change log." />
+  <!-- Concept test page (SPEC-v1). Sacrificial concept: the product isn't built. Kept out of search and out of sitemap.xml. -->
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/assets/specloop/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="/css/styles.css" rel="stylesheet" />
+  <link href="/css/site.css" rel="stylesheet" />
+  <style>
+    /* Page-only parts for the Specloop mockups. Tokens only. */
+    .sl-plate { border: var(--line); justify-content: center; }
+    .hero .sl-plate { min-height: 0; }
+    .ui-row .who { font-weight: 600; }
+    .ui-redline { padding: var(--space-2) 0; border-bottom: 1px solid var(--line-light); }
+    .ui-redline del { color: var(--redline); text-decoration-thickness: 1.5px; }
+    .ui-redline ins { text-decoration: none; border-bottom: 2px solid var(--ink); font-weight: 600; }
+    .ui-btns { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .ui-btn.ghost { background: var(--paper); color: var(--ink); border: var(--line); }
+    .ui-q { padding: var(--space-2) 0; border-bottom: 1px solid var(--line-light); }
+    .ui-q:last-child { border-bottom: 0; }
+    .ui-q p { margin: 0; }
+    .ui-q .a { color: var(--pencil); margin-top: var(--space-1); }
+    .ui-rev { display: inline-block; font-weight: 700; border: 2px solid var(--ink); padding: 0 var(--space-1); margin-right: var(--space-1); }
+    .not-yet { border-left: 2px solid var(--ink); padding-left: var(--space-4); max-width: var(--measure); }
+    .joined { max-width: var(--measure); }
+    .door-form[hidden], .joined[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <span class="lockup"><a class="lockup-home" href="/specloop/" aria-label="Specloop home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v26H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l7 13H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="wordmark">Specloop</span></a><a class="endorser" href="/">by Design Lab</a></span>
+      <a class="btn btn-outline btn-sm" href="#join">Join the pilot</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="for-whom">For project architects and spec writers running jobs with four or more consultants</p>
+            <h1>Your spec review rounds, run by an agent.</h1>
+            <p class="lead">Specloop sends each consultant only their sections, chases the late ones, merges every comment, gets changes priced by your QS and issues the next revision with a change log. You only see the conflicts.</p>
+            <div class="cta">
+              <div class="cta-pay"><a class="btn btn-primary btn-block" href="#join">Join the pilot</a></div>
+              <p><b>Free on one live project during the pilot.</b> We're picking a few firms for early 2027. <a href="/go/spec1-call-top/">Or book 20 minutes to talk it through.</a></p>
+            </div>
+          </div>
+
+          <figure class="plate sl-plate" aria-label="Mockup: a Specloop review round with each reviewer's status">
+            <div class="ui">
+              <div class="ui-head"><b><span class="ui-rev">C</span>Riverside Library review round</b><span>Closes Friday</span></div>
+              <div class="ui-body">
+                <div class="ui-row"><span><span class="who">Structural engineer</span><span class="ui-sub">05 12 00, 05 50 00</span></span><span class="ui-tag">Replied</span></div>
+                <div class="ui-row"><span><span class="who">MEP engineer</span><span class="ui-sub">12 sections in 22, 23, 26</span></span><span class="ui-tag">Replied</span></div>
+                <div class="ui-row"><span><span class="who">Fire engineer</span><span class="ui-sub">07 84 00, 08 14 16</span></span><span class="ui-tag red">Chased twice</span></div>
+                <div class="ui-row"><span><span class="who">Quantity surveyor</span><span class="ui-sub">Pricing 6 changes</span></span><span class="ui-tag muted">Working</span></div>
+                <div class="ui-row"><span><span class="who">Contractor</span><span class="ui-sub">1 substitution request</span></span><span class="ui-tag">Replied</span></div>
+                <div class="ui-row"><span><span class="who">Client</span><span class="ui-sub">Finishes, in plain English</span></span><span class="ui-tag muted">Waiting</span></div>
+                <div class="ui-row total"><span>41 comments merged</span><span class="v">3 need you</span></div>
+                <span class="ui-btn">Review 3 conflicts</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top">
+      <div class="wrap">
+        <div class="split">
+          <h2>Why review rounds drag</h2>
+          <ul>
+            <li>One spec, eight people, one inbox. Comments come back as marked-up PDFs, emails and phone calls, and someone in your office retypes them.</li>
+            <li>A change in one section breaks another. The contractor's cheaper door doesn't meet the fire engineer's rating, and nobody sees it until bids come in.</li>
+            <li>Chasing late reviewers is a job nobody was hired for, so the round closes when the last person gets to it.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" aria-labelledby="what-title">
+      <div class="wrap">
+        <h2 id="what-title">What Specloop does</h2>
+        <ul class="features">
+          <li>
+            <div class="plate" aria-label="Mockup: the email a reviewer gets from Specloop">
+              <div class="ui">
+                <div class="ui-head"><b>From Specloop</b><span>Monday, 8:00 AM</span></div>
+                <div class="ui-body">
+                  <div class="ui-note"><b>Riverside Library, Rev C: 3 sections for you by Thursday</b></div>
+                  <div class="ui-check">05 12 00 Structural steel framing</div>
+                  <div class="ui-check">05 50 00 Metal fabrications</div>
+                  <div class="ui-check">03 30 00 Cast-in-place concrete</div>
+                  <div class="ui-note">Reply with your changes, a marked-up PDF, or just OK. No login.</div>
+                </div>
+              </div>
+            </div>
+            <h3>Each person gets only their sections</h3>
+            <p>Specloop works out who owns what, sends each reviewer their sections with a due date, and reads whatever they send back: an email, a marked-up PDF or a one-word OK.</p>
+          </li>
+          <li>
+            <div class="plate" aria-label="Mockup: a conflict Specloop sends to the architect">
+              <div class="ui">
+                <div class="ui-head"><b>Conflict 2 of 3</b><span>08 14 16 Flush wood doors</span></div>
+                <div class="ui-body">
+                  <div class="ui-note">The contractor asks to swap the door core on all 36 doors.</div>
+                  <div class="ui-row"><span>Quantity surveyor</span><span class="v">Saves $8,400</span></div>
+                  <div class="ui-row"><span>Fire engineer</span><span class="ui-tag red">Stair doors need 60 min</span></div>
+                  <div class="ui-redline">Core: <del>Mineral core, 60-minute rated</del> <ins>Particleboard core, except stair doors</ins></div>
+                  <div class="ui-note">Suggested: swap the 22 office doors, keep mineral core on the 14 stair doors. Saves about $5,100.</div>
+                  <div class="ui-btns"><span class="ui-btn">Accept</span><span class="ui-btn ghost">Ask fire engineer</span></div>
+                </div>
+              </div>
+            </div>
+            <h3>Conflicts come to you as one decision</h3>
+            <p>When two people's changes don't fit together, Specloop shows you both sides, the cost from your QS and a suggested fix. Routine fixes go in under rules you set once.</p>
+          </li>
+          <li>
+            <div class="plate" aria-label="Mockup: bidder questions answered from the spec">
+              <div class="ui">
+                <div class="ui-head"><b>Bidder questions</b><span>Bids close January 30</span></div>
+                <div class="ui-body">
+                  <div class="ui-q"><p><b>Harbor Mechanical:</b> Does testing and balancing need an independent agency?</p><p class="a">Yes, per 23 05 93, part 1.4. <span class="ui-tag">Answered from spec</span></p></div>
+                  <div class="ui-q"><p><b>Northline Builders:</b> Can we offer an equal to the specified air handler?</p><p class="a">Substitution request needed. <span class="ui-tag red">Needs you</span></p></div>
+                  <div class="ui-q"><p class="a">Addendum 2 drafted with 4 items.</p><span class="ui-btn">Review addendum</span></div>
+                </div>
+              </div>
+            </div>
+            <h3>Bidder questions answered from the spec</h3>
+            <p>During bidding the same loop runs on bidder questions. Specloop answers what the spec already says, sends you the rest, and drafts the addendum for your sign-off.</p>
+          </li>
+          <li>
+            <div class="plate" aria-label="Mockup: the change log for an issued revision">
+              <div class="ui">
+                <div class="ui-head"><b><span class="ui-rev">D</span>Revision D issued</b><span>January 12</span></div>
+                <div class="ui-body">
+                  <div class="ui-row"><span>08 14 16 Stair doors keep mineral core<span class="ui-sub">Contractor asked, QS priced</span></span><span class="ui-tag ink">You approved</span></div>
+                  <div class="ui-row"><span>23 05 93 Testing agency clarified<span class="ui-sub">Bidder question</span></span><span class="ui-tag">From spec</span></div>
+                  <div class="ui-row"><span>09 65 13 Rubber base color<span class="ui-sub">Client asked</span></span><span class="ui-tag ink">You approved</span></div>
+                  <div class="ui-row"><span>05 50 00 Railing finish reference<span class="ui-sub">Structural engineer</span></span><span class="ui-tag muted">Routine rule</span></div>
+                  <div class="ui-row total"><span>Sent to 9 people</span><span class="v">17 changes</span></div>
+                </div>
+              </div>
+            </div>
+            <h3>Every revision comes with a change log</h3>
+            <p>Each issued revision lists what changed, who asked, who priced it and who approved it. When someone asks why the doors changed in March, the answer is one click away.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="how-title">How the pilot works</h2>
+          <ol class="steps">
+            <li><div><b>Send us your spec and team list</b><span>Word, PDF or an export from your spec software, plus who reviews what. From then on, Specloop keeps the master copy.</span></div></li>
+            <li><div><b>Set your rules</b><span>Decide what Specloop may accept on its own, and what always comes to you.</span></div></li>
+            <li><div><b>It runs the round</b><span>Sections go out, replies come in, late reviewers get chased, changes get priced.</span></div></li>
+            <li><div><b>You approve and it issues</b><span>You sign off the conflicts. Specloop issues the revision to everyone with the change log.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" id="pilot">
+      <div class="wrap">
+        <div class="trace">
+          <h2>Pilot and planned pricing</h2>
+          <p class="measure">We're building Specloop with a few firms on live projects. Pilot firms pay nothing and shape what it does.</p>
+          <ul class="terms">
+            <li><b>Pilot:</b> free on one live project, early 2027</li>
+            <li><b>Project:</b> $390 a month per live project after the pilot</li>
+            <li><b>Practice:</b> $1,500 a month for up to 10 live projects</li>
+            <li><b>Reviewers</b> are always free: engineers, QS, contractor, client</li>
+            <li><b>No card</b> needed to join the pilot list</li>
+          </ul>
+          <div class="cta">
+            <div class="cta-pay"><a class="btn btn-primary btn-block" href="#join">Join the pilot</a></div>
+            <p><a href="/go/spec1-call-bottom/">Book 20 minutes</a> if you'd rather talk first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" id="join" aria-labelledby="join-title">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="join-title">Join the pilot</h2>
+          <div>
+            <p class="joined" id="joined" hidden><b>You're on the list.</b> I'll email you within a week to ask about your next project. If you'd like to talk sooner, <a href="/go/spec1-call-bottom/">book 20 minutes</a>.</p>
+            <form class="door-form" id="join-form" method="post" action="/join/submit.php">
+              <p class="measure">Leave your work email. I'll reach out to talk about one of your live projects. Nothing else.</p>
+              <label for="email">Work email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourfirm.com" />
+              <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+              <input type="hidden" name="page" value="lp-specloop" />
+              <input type="hidden" name="cohort" value="spec" />
+              <input type="hidden" name="test" value="spec-v1" />
+              <input type="hidden" name="variant" value="a" />
+              <input type="hidden" name="return" value="/specloop/" />
+              <input type="hidden" name="utm_source" value="" />
+              <input type="hidden" name="utm_medium" value="" />
+              <input type="hidden" name="utm_campaign" value="" />
+              <input type="hidden" name="ref" value="" />
+              <input type="hidden" name="t" value="" />
+              <p class="form-error" id="join-error" role="alert" hidden></p>
+              <button class="btn btn-primary btn-block" type="submit">Join the pilot</button>
+              <p class="fine">We'll only use your email for Specloop. <a href="/privacy/">Privacy</a></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="faq-title">Questions</h2>
+          <div class="faq">
+            <details><summary>Is Specloop built yet?</summary><p>Not yet. We're building it with the first pilot firms, and this page is how we find them. The screens above show what we're aiming for.</p></details>
+            <details><summary>Does it replace NBS, MasterSpec or Word?</summary><p>You draft in what you use today and bring the spec in once. From then on Specloop keeps the master copy and makes every change, so there's one version. You can export to Word or PDF any time.</p></details>
+            <details><summary>Who is responsible for the spec?</summary><p>You are, as today. Specloop only accepts the kinds of change you allow, and you sign off every issued revision.</p></details>
+            <details><summary>Do reviewers need an account?</summary><p>No. Engineers, the QS, the contractor and the client reply by email or send a marked-up PDF.</p></details>
+            <details><summary>Does it work for tenders and bids?</summary><p>Yes. During bidding it answers bidder questions from the spec, sends you the ones it can't answer and drafts the addendum.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top">
+      <div class="wrap">
+        <div class="founder">
+          <div>
+            <h2>Who's building this</h2>
+            <p>I'm Alessandro, a designer and UX researcher in New York. Specloop started with an architect describing how many people touch one spec before it goes out. I'm talking to architects, engineers and cost consultants to find out where it helps and where it shouldn't go.</p>
+            <a href="https://www.linkedin.com/in/alessandrojbattisti" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-foot">
+    <div class="title-block">
+      <div class="tb-name"><span class="lockup"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v26H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l7 13H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="wordmark">Specloop</span></span><br><span class="pencil">The agent that runs your spec reviews. By <a href="/">Design Lab</a>.</span></div>
+      <div><small>Office</small>Design Strategy Lab LLC<br>New York</div>
+      <div><small>Contact</small><a href="mailto:hello@designlab.fyi">hello@designlab.fyi</a><br><a href="/terms/">Terms</a></div>
+      <div><small>Privacy</small><a href="/privacy/">How your data is handled</a></div>
+      <div><small>Issued</small>2026</div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var f = document.getElementById('join-form');
+      if (!f) return;
+      f.t.value = Date.now();
+      var q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) f[k].value = q.get(k); });
+      if (document.referrer && document.referrer.indexOf(location.host) === -1) f.ref.value = document.referrer;
+      if (q.get('joined') === '1') {
+        f.hidden = true;
+        document.getElementById('joined').hidden = false;
+      }
+      var err = q.get('error');
+      if (err) {
+        var box = document.getElementById('join-error');
+        box.textContent = err === 'email' ? 'That email address doesn\'t look right. Please check it and try again.' : 'Something went wrong on our end. Please try again, or email hello@designlab.fyi.';
+        box.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>
