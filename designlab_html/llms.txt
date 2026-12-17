@@ -7,6 +7,10 @@
 - [Specloop](https://designlab.fyi/specloop/): An AI agent for spec coordination. It runs specification review rounds with engineers, the QS, the contractor and the client, merges their comments, gets changes priced, issues revisions with a change log and answers bidder questions at tender. Priced per live project; the first project is free.
 - [Mullion](https://designlab.fyi/architecture/): A weekly fee check for fixed-fee architecture firms. Every Monday it emails the project phases losing money, in dollars.
 
+## Guides
+
+- [Specs and drawings don't match: which one governs?](https://designlab.fyi/specloop/specs-vs-drawings/): What AIA A201 and EJCDC say when the specifications and drawings conflict, what happens on site, what practitioners do, a checklist to catch conflicts before bid, and a worked example.
+
 ## Company
 
 - [Design Lab](https://designlab.fyi/): Home page.
