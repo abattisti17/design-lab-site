@@ -28,6 +28,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://designlab.fyi/#organization",
     "name": "Design Lab",
     "legalName": "Design Strategy Lab LLC",
     "url": "https://designlab.fyi/",
@@ -35,7 +36,14 @@
     "email": "hello@designlab.fyi",
     "description": "Design Lab builds focused software for small architecture firms: Specloop, an AI agent for spec coordination, and Mullion, a weekly fee check.",
     "address": {"@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US"},
-    "founder": {"@type": "Person", "name": "Alessandro Battisti", "sameAs": "https://www.linkedin.com/in/alessandrojbattisti"},
+    "founder": {
+      "@type": "Person",
+      "@id": "https://designlab.fyi/about/#alessandro-battisti",
+      "name": "Alessandro Battisti",
+      "jobTitle": "Founder",
+      "url": "https://designlab.fyi/about/",
+      "sameAs": ["https://alessandrobattisti.com/", "https://www.linkedin.com/in/alessandrojbattisti/"]
+    },
     "owns": [
       {"@type": "SoftwareApplication", "name": "Specloop", "url": "https://designlab.fyi/specloop/"},
       {"@type": "SoftwareApplication", "name": "Mullion", "url": "https://designlab.fyi/architecture/"}
@@ -138,7 +146,7 @@
               <li><b>Map</b><span>How their week actually runs</span></li>
               <li><b>Build</b><span>The smallest tool that fixes the worst part</span></li>
             </ol>
-            <p>Design Lab is a small design and research studio.</p>
+            <p>Design Lab is a small design and research studio in NYC, founded by <a href="/about/">Alessandro Battisti</a>.</p>
             <p>Run a small firm and have a process that drives you up the wall? Write to <a href="mailto:hello@designlab.fyi">hello@designlab.fyi</a>.</p>
           </div>
         </div>
@@ -149,7 +157,7 @@
   <footer class="wrap site-foot">
     <div class="title-block">
       <div class="tb-name"><span class="wordmark">Design Lab</span><br><span class="pencil">Focused tools for small firms</span></div>
-      <div><small>Office</small>Design Strategy Lab LLC<br>New York</div>
+      <div><small>Office</small>Design Strategy Lab LLC<br>New York<br><a href="/about/">About us</a></div>
       <div><small>Contact</small><a href="mailto:hello@designlab.fyi">hello@designlab.fyi</a><br><a href="/terms/">Terms</a></div>
       <div><small>Privacy</small><a href="/privacy/">How your data is handled</a></div>
       <div><small>Issued</small>2026</div>
