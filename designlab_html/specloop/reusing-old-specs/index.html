@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reusing last project's spec: what goes wrong and how to clean it up | Specloop</title>
+  <meta name="description" content="Copying a spec from an earlier job carries old products, outdated code references and leftover text into the new set. What goes wrong, what specifiers do about it, and a cleanup checklist." />
+  <link rel="canonical" href="https://designlab.fyi/specloop/reusing-old-specs/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Specloop by Design Lab" />
+  <meta property="og:url" content="https://designlab.fyi/specloop/reusing-old-specs/" />
+  <meta property="og:title" content="Reusing last project's spec: what goes wrong and how to clean it up" />
+  <meta property="og:description" content="Copying a spec from an earlier job carries old products, outdated code references and leftover text into the new set. What goes wrong, what specifiers do about it, and a cleanup checklist." />
+  <meta property="og:image" content="https://designlab.fyi/assets/img/og-specloop.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/assets/specloop/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="/css/styles.css" rel="stylesheet" />
+  <link href="/css/site.css" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Reusing last project's spec: what goes wrong and how to clean it up",
+  "description": "Copying a spec from an earlier job carries old products, outdated code references and leftover text into the new set. What goes wrong, what specifiers do about it, and a cleanup checklist.",
+  "url": "https://designlab.fyi/specloop/reusing-old-specs/",
+  "mainEntityOfPage": "https://designlab.fyi/specloop/reusing-old-specs/",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "en-US",
+  "author": { "@type": "Organization", "@id": "https://designlab.fyi/#organization", "name": "Design Lab", "url": "https://designlab.fyi/" },
+  "publisher": { "@type": "Organization", "@id": "https://designlab.fyi/#organization", "name": "Design Lab", "legalName": "Design Strategy Lab LLC", "url": "https://designlab.fyi/" },
+  "image": "https://designlab.fyi/assets/img/og-specloop.png",
+  "about": ["Construction specifications", "Master specifications", "Specification reuse", "Reference standards"]
+}
+  </script>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <span class="lockup"><a class="lockup-home" href="/specloop/" aria-label="Specloop home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v26H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l7 13H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="wordmark">Specloop</span></a><a class="endorser" href="/">by Design Lab</a></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Reusing last project's spec: what goes wrong and how to clean it up</h1>
+        <p class="lead measure">What tends to come along when a spec is copied forward from an earlier job, how experienced specifiers handle it, and a checklist to clean up the copy before it goes out to bid.</p>
+      </div>
+    </section>
+
+    <section class="block block-flush-top">
+      <div class="wrap">
+        <div class="prose">
+          <div class="answer">
+            <h2>Short answer</h2>
+            <p>Starting from a spec you trust from a similar past project is common and can save time. The trouble is what comes along with it: products that are no longer made or don't suit this job, code and standard references from an older edition, sections for work this project doesn't have, and stray text from the old project. The older the source spec, the more of it is likely to be wrong. Compare the copy against a current master, read every section with the project team, and search for the old project's leftovers before the set goes out to bid.</p>
+          </div>
+
+          <h2>Why firms reuse old specs</h2>
+          <p>For a small firm, the last project's spec is often the fastest starting point. On Archinect, architect Steven Ward described starting with "a spec we trust from a past project with similar conditions," and added: "i honestly find that i spend more time working over a masterspec section than if i started from scratch" (<a href="https://archinect.com/forum/thread/23421769/how-does-your-firm-produce-specifications" rel="noopener">How does your firm produce specifications?</a>).</p>
+          <p>Fee pressure pushes the same way. In a 4specs forum thread about inheriting another specifier's work, one poster pointed out: "The Architectural fee is fixed, the specs are an in-house cost" (<a href="https://forum.4specs.com/t/coming-in-after-someone-else/2854" rel="noopener">coming in after someone else, 2015</a>).</p>
+          <p>The risk is that a copied spec looks finished. Specifier Sheldon put it this way in a 2013 blog post: "The older the reused specifications are, the greater the certainty that they will be incorrect" (<a href="https://swspecificthoughts.blogspot.com/2013/10/it-worked-last-time-perils-of-recycling.html" rel="noopener">It worked last time! The perils of recycling specifications</a>).</p>
+
+          <h2>What goes wrong</h2>
+          <ul>
+            <li><strong>Products that don't fit or no longer exist.</strong> "Codes change, reference standards change, companies go out of business," Sheldon writes. An insulation industry article on "zombie specs" goes further: "I've seen products listed that the manufacturer hasn't made in 60 years" (<a href="https://insulation.org/io/articles/zombie-specs-why-your-insulation-language-might-be-older-than-your-intern/" rel="noopener">Insulation Outlook, 2025</a>).</li>
+            <li><strong>Code and standard references from an older edition.</strong> Structural engineer Jason McCool describes general notes "referencing the 1979 welding code, the 1997 building code" carried into new drawings (<a href="https://www.structuremag.org/article/the-hidden-cost-of-copy-and-paste-2/" rel="noopener">STRUCTURE magazine</a>). Editions can bite in the other direction too: on the 4specs forum, a specifier described a kitchen hood "installed to a newer version of NFPA 96, when the code referenced a version dated some 5 years earlier," which was written up as a violation before an appeal let it stay (<a href="https://forum.4specs.com/t/edition-dates/456" rel="noopener">Edition dates, 2005</a>).</li>
+            <li><strong>Requirements tied to the old site or building.</strong> McCool's example: "do not copy connection details from a building in Seismic Design Category (SDC) E to a project in SDC A." Architect Michael Riscica gives the example of a firm that reused three-year-old specs after the building code had changed, which led to fire-rated assemblies that had to be corrected in the field (<a href="https://academy2.youngarchitect.com/?p=14773" rel="noopener">Young Architect, 2026</a>).</li>
+            <li><strong>Sections for work this project doesn't have.</strong> Ron Geren, AIA, writes that the architect of record should check that products "are actually used on the project and are not included 'just in case'" (<a href="https://archinect.com/forum/thread/23421769/how-does-your-firm-produce-specifications" rel="noopener">Archinect</a>). McCool adds a related trap: "copied details reference delegated design when the design is not being delegated on the current project."</li>
+            <li><strong>Things the old project deleted.</strong> Spec editing usually works by cutting a master down. "Traditional specification editing is a subtractive process," Sheldon writes, so reusing an old spec means remembering to add back what the old project deleted.</li>
+            <li><strong>Leftover text from the old job.</strong> Sheldon tells of mechanical specs reused from a church on a different kind of project. As bids came due, subcontractors called the owner to ask: "Did you want to use fresh water or effluent to serve the baptismal font?" Matthew Aquino, writing about bidding an elementary school, found this line in the spec: "All outlets should be tamper proof so the inmates cannot manipulate them" (<a href="https://www.projectmanagement.com/articles/283994/copy-and-paste-specifications--when-one-size-does-not-fit-all" rel="noopener">ProjectManagement.com</a>).</li>
+            <li><strong>The same thing specified twice.</strong> Geren's example is "the mechanical engineer specifying firestopping in the mechanical sections when it is already specified in Division 07." Each consultant brings their own copied sections, and they overlap.</li>
+          </ul>
+          <p>That last point matches what we've heard in our own early research with small firms: keeping staff, clients, consultants and contractors in step was a bigger day-to-day pain than fees.</p>
+
+          <h3>When the problems show up</h3>
+          <p>Usually late in the process. Sheldon notes that errors in reused specs tend to surface after bidding or during construction. The insulation article describes the result: "The whole chain gets bogged down in back-and-forth clarifications, requests for information, and revisions," often ending in rush orders. McCool adds that fabricators may price requirements that don't apply to the job, which leads to RFIs, back charges and delays.</p>
+
+          <h2>What practitioners say they do</h2>
+          <p>Specifiers and architects have argued about reuse for years in public forums. A few habits come up again and again:</p>
+          <ul>
+            <li><strong>Compare the copy to a current master, then review it with the team.</strong> Sheldon's advice: reused specs "must be compared to the masters, to identify things that are have been deleted," and "must be reviewed item by item with the team." He also notes how often "we can't find time to get the documents right before they're issued," yet find time to fix them later.</li>
+            <li><strong>Give one person the spec, and have someone senior check it.</strong> Steven Ward has "the job captain of any project take charge of the spec, with one of the partners reviewing it for 'gotchas'." He adds: "i've been burned before by things that snuck into a spec without me knowing about it."</li>
+            <li><strong>Read every section, not just the formatting.</strong> Geren argues that the architect of record, or someone the AOR trusts, "should go through every section." In the same thread he pushed back on a cleanup pass that only made formatting consistent.</li>
+            <li><strong>Know when to start fresh.</strong> Another Archinect poster, Rusty!, wrote: "Recycled spec is rarely ever 100% correct." On 4specs, rjray said they could usually write new specs "in less time than trying to fix something," keeping only old sections that need minor edits. Another poster, nwoods, disagreed when the fee is fixed: keep the existing format, flag the unedited sections and bring the project manager in.</li>
+            <li><strong>Pick a rule for standard editions.</strong> In the 4specs edition dates thread, one engineer, markgilligan, argued "the date of the standard should be the one referenced in the building code even if it is not the latest." Others prefer a Division 01 rule tied to the bid date. Either way, decide it on purpose for each project.</li>
+            <li><strong>Keep your own master current.</strong> Riscica suggests reviewing master specs at least once a year and dating every section. The insulation article suggests a review every couple of years. On 4specs, jpjordan noted: "Building practice changes, codes change, and products change."</li>
+          </ul>
+          <p>These are individual practitioners' views, shared in public. They aren't standards, and they sometimes disagree with each other.</p>
+
+          <h2>Cleanup checklist before you issue for bid</h2>
+          <p>Run this on every section that started life on another project. Most items come from the sources above. The last four are our own suggestions.</p>
+          <ul class="checklist">
+            <li>Each reused section has been compared to the current version of your master, and anything the old project deleted that this project needs is back in.</li>
+            <li>Every section covers work shown on this project's drawings. Sections and products kept "just in case" are deleted.</li>
+            <li>Every named product is still made, and is still the one this project wants.</li>
+            <li>Code and standard references match the codes adopted where this project is built. Where the code cites a specific edition, the spec uses that edition.</li>
+            <li>Requirements tied to the old site or building type (seismic, wind, climate, occupancy, fire ratings) are checked against this one.</li>
+            <li>Delegated design and submittal requirements match what this project actually delegates.</li>
+            <li>Section numbers follow the MasterFormat edition the rest of the set uses.</li>
+            <li>No unedited options or bracketed text are left.</li>
+            <li>Consultant sections don't repeat what your sections already cover, such as firestopping.</li>
+            <li>Someone besides the person who edited it has read each section with the team, with enough time booked to do it properly.</li>
+            <li>The whole book has been searched for the old project's name, owner, address, project number and building-type words (church, kitchen, inmate, and so on). <span class="ours">(Our suggestion.)</span></li>
+            <li>You know where each reused section came from: which project, what year, and who edited it. <span class="ours">(Our suggestion.)</span></li>
+            <li>Every open question from the cleanup has one owner and a due date, in one list everyone can see. <span class="ours">(Our suggestion.)</span></li>
+            <li>Each change is logged with what the old text said, what replaced it, and who decided, so the next project that copies this one starts cleaner. <span class="ours">(Our suggestion.)</span></li>
+          </ul>
+
+          <h2>Worked example</h2>
+          <p>A sample project, made up to show the steps: a small medical clinic fit-out whose project manual was started from the firm's 2021 restaurant renovation.</p>
+          <ol>
+            <li><strong>Search for the old job.</strong> A search of the project manual for the restaurant's name turns up hits in Division 01 and in Section 08 71 00, Door Hardware. A search for "kitchen" finds Section 11 40 00, Foodservice Equipment, and quarry tile in Section 09 30 00, Tiling. None of it applies to the clinic.</li>
+            <li><strong>Delete what doesn't belong.</strong> Remove Section 11 40 00 and the quarry tile from 09 30 00. Fix the Division 01 and hardware references to name the clinic.</li>
+            <li><strong>Put back what the old job deleted.</strong> Compare Section 09 65 00, Resilient Flooring, with the current master. The restaurant job had deleted sheet vinyl with welded seams, which the clinic's exam rooms need. Restore it from the master and coordinate it with the finish schedule.</li>
+            <li><strong>Check products and references.</strong> The lavatory faucet named in the plumbing section has been discontinued, so the engineer picks a current model. The firestopping section cites standard editions from the 2021 job, so check them against the code the clinic's jurisdiction has adopted.</li>
+            <li><strong>Log it.</strong> "Rev 1. Deleted 11 40 00 and quarry tile in 09 30 00 (carried from restaurant job). Restored sheet vinyl with welded seams in 09 65 00 for exam rooms. Plumbing: faucet replaced, discontinued. 07 84 00: editions updated to adopted code. Decided by the project architect with the MEP engineer."</li>
+          </ol>
+          <p>Most of the time in this example goes into finding what the old project assumed, which means reading each section with this project's drawings beside it.</p>
+
+          <div class="product-box">
+            <h2>Where Specloop fits</h2>
+            <p>Specloop is an AI agent for spec coordination. It runs review rounds with your engineers, the contractor and the client, merges their comments into one list, and keeps a change log of each revision. If the item-by-item review above is the step that keeps slipping, <a href="/specloop/">see how Specloop works</a>.</p>
+          </div>
+
+          <h2>Sources</h2>
+          <ul>
+            <li>Sheldon, architect and specifier, <a href="https://swspecificthoughts.blogspot.com/2013/10/it-worked-last-time-perils-of-recycling.html" rel="noopener">It worked last time! The perils of recycling specifications</a>, Specific thoughts blog, October 2013</li>
+            <li><a href="https://forum.4specs.com/t/coming-in-after-someone-else/2854" rel="noopener">coming in after someone else...</a>, 4specs discussion forum, May 2015</li>
+            <li><a href="https://forum.4specs.com/t/edition-dates/456" rel="noopener">Edition Dates</a>, 4specs discussion forum, October 2005</li>
+            <li><a href="https://archinect.com/forum/thread/23421769/how-does-your-firm-produce-specifications" rel="noopener">How does your firm produce specifications?</a>, Archinect forum, 2011 to 2019</li>
+            <li>Matthew Aquino, <a href="https://www.projectmanagement.com/articles/283994/copy-and-paste-specifications--when-one-size-does-not-fit-all" rel="noopener">Copy and paste specifications: when one size does not fit all</a>, ProjectManagement.com, undated</li>
+            <li><a href="https://insulation.org/io/articles/zombie-specs-why-your-insulation-language-might-be-older-than-your-intern/" rel="noopener">Zombie Specs: Why Your Insulation Language Might Be Older than Your Intern</a>, Insulation Outlook, National Insulation Association, March 2025</li>
+            <li>Jason McCool, PE, <a href="https://www.structuremag.org/article/the-hidden-cost-of-copy-and-paste-2/" rel="noopener">The hidden cost of copy and paste</a>, STRUCTURE magazine, undated</li>
+            <li>Michael Riscica, <a href="https://academy2.youngarchitect.com/?p=14773" rel="noopener">Architectural Specification Writing: 10 Common Errors</a>, Young Architect, March 2026</li>
+          </ul>
+          <p class="pencil">Published December 17, 2026 by Design Lab.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-foot">
+    <div class="title-block">
+      <div class="tb-name"><span class="lockup"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v26H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l7 13H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="wordmark">Specloop</span></span><br><span class="pencil">The agent that runs your spec reviews. By <a href="/">Design Lab</a>.</span></div>
+      <div><small>Office</small>Design Strategy Lab LLC<br>New York</div>
+      <div><small>Contact</small><a href="mailto:hello@designlab.fyi">hello@designlab.fyi</a><br><a href="/terms/">Terms</a></div>
+      <div><small>Privacy</small><a href="/privacy/">How your data is handled</a></div>
+      <div><small>Issued</small>2026</div>
+    </div>
+  </footer>
+</body>
+</html>
