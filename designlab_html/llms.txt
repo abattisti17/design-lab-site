@@ -9,5 +9,6 @@
 
 ## Company
 
-- [Design Lab](https://designlab.fyi/): About Design Lab.
+- [Design Lab](https://designlab.fyi/): Home page.
+- [About](https://designlab.fyi/about/): Who runs Design Lab. Founded by Alessandro Battisti, a design researcher in New York.
 - Contact: hello@designlab.fyi
