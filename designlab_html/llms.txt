@@ -11,6 +11,7 @@
 
 - [Specs and drawings don't match: which one governs?](https://designlab.fyi/specloop/specs-vs-drawings/): What AIA A201 and EJCDC say when the specifications and drawings conflict, what happens on site, what practitioners do, a checklist to catch conflicts before bid, and a worked example.
 - [Reusing last project's spec: what goes wrong and how to clean it up](https://designlab.fyi/specloop/reusing-old-specs/): What goes wrong when a specification is copied forward from an earlier project (old products, outdated code and standard references, sections that don't apply, leftover text), what specifiers do about it, a cleanup checklist, and a worked example.
+- [How to manage drawing revisions so nobody builds from an old sheet](https://designlab.fyi/specloop/drawing-revisions/): How architects mark revisions with clouds, deltas and the revision block, a 2026 court case about changes outside the cloud, what practitioners do to keep one current set, a checklist to run before every issue, and a worked example.
 
 ## Company
 
