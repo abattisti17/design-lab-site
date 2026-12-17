@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to manage drawing revisions so nobody builds from an old sheet | Specloop</title>
+  <meta name="description" content="How small architecture firms keep one current drawing set: the sheet index, clouds and deltas, issue notes, deleted sheets, a checklist, and a 2026 court case about changes outside the cloud." />
+  <link rel="canonical" href="https://designlab.fyi/specloop/drawing-revisions/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Specloop by Design Lab" />
+  <meta property="og:url" content="https://designlab.fyi/specloop/drawing-revisions/" />
+  <meta property="og:title" content="How to manage drawing revisions so nobody builds from an old sheet" />
+  <meta property="og:description" content="How architects mark revisions, why clouds alone aren't a safe record, what practitioners do to keep one current set, and a checklist to run before every issue." />
+  <meta property="og:image" content="https://designlab.fyi/assets/img/og-specloop.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/assets/specloop/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="/css/styles.css" rel="stylesheet" />
+  <link href="/css/site.css" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to manage drawing revisions so nobody builds from an old sheet",
+  "description": "How small architecture firms keep one current drawing set: the sheet index, clouds and deltas, issue notes, deleted sheets, a checklist, and a 2026 court case about changes outside the cloud.",
+  "url": "https://designlab.fyi/specloop/drawing-revisions/",
+  "mainEntityOfPage": "https://designlab.fyi/specloop/drawing-revisions/",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "en-US",
+  "author": { "@type": "Organization", "@id": "https://designlab.fyi/#organization", "name": "Design Lab", "url": "https://designlab.fyi/" },
+  "publisher": { "@type": "Organization", "@id": "https://designlab.fyi/#organization", "name": "Design Lab", "legalName": "Design Strategy Lab LLC", "url": "https://designlab.fyi/" },
+  "image": "https://designlab.fyi/assets/img/og-specloop.png",
+  "about": ["Drawing revisions", "Construction drawings", "Revision clouds", "Document control"]
+}
+  </script>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <span class="lockup"><a class="lockup-home" href="/specloop/" aria-label="Specloop home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v26H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l7 13H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="wordmark">Specloop</span></a><a class="endorser" href="/">by Design Lab</a></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>How to manage drawing revisions so nobody builds from an old sheet</h1>
+        <p class="lead measure">How offices mark revisions, why the clouds alone aren't a safe record, what practitioners do to keep one current set, and a checklist to run before every issue.</p>
+      </div>
+    </section>
+
+    <section class="block block-flush-top">
+      <div class="wrap">
+        <div class="prose">
+          <div class="answer">
+            <h2>Short answer</h2>
+            <p>Keep one sheet index that lists every sheet with its current revision number and date, and send it with every issue. Cloud and tag each change, and add a written note that says what changed on each sheet, because a 2026 appeals case shows a cloud alone doesn't define a change. File each issued set exactly as it went out, and ask the contractor to pull the old sheets from the field.</p>
+          </div>
+
+          <h2>How revisions are usually marked</h2>
+          <p>Most offices use three marks on a revised sheet: a cloud around the change, a small triangle (the "delta") with the revision number beside it, and a line in the revision block in the title block.</p>
+          <p>The US Army Corps of Engineers' graphics standard, which says it aims to "embrace the National CAD Standard while providing more guidance", spells this out. Every revision is "flagged by a revision indicator", an equilateral triangle, and "enclosed in a revision cloud". The revision block has three fields, mark, description and date, and the description stays short and points to the document that explains the change. It also keeps bid-period changes apart from construction changes: numbers (1, 2, 3) for amendments during bidding and letters (A, B, C) for modifications after award (<a href="https://www.wbdg.org/FFC/AECCAD/ERDC_ITL_SR_23_1_2023.pdf" rel="noopener">ERDC A/E/C Graphics Standard, Release 2.2, 2023</a>).</p>
+          <p>Outside that standard, habits vary. "There is no industry standard," one drafter wrote in a long <a href="https://forums.autodesk.com/t5/revit-architecture-forum/when-do-i-use-revision-clouds/m-p/8765609" rel="noopener">Autodesk forum thread</a> on when to cloud. A common habit is to clear the old clouds when the next revision goes out and keep the old deltas: "Once we issue Addendum 2, we remove the revisions clouds for addendum 1," one engineer wrote there.</p>
+          <p>These marks matter because a revision becomes part of the contract. Under AIA A201-2017, &sect;1.1.1, the Contract Documents include "Addenda issued prior to execution of the Contract" and "Modifications issued after execution of the Contract" (<a href="https://www.rochesternh.gov/sites/g/files/vyhlif9211/f/bids/att_3_a201_2017_sample.pdf" rel="noopener">A201-2017 sample form</a>).</p>
+
+          <h2>Why the clouds alone aren't a safe record</h2>
+          <p>In July 2019, a general contractor in Tennessee emailed its excavation subcontractor a revised site drawing that added a driveway and changed the bio ponds, and asked for a price. The drawing had a cloud on it, but the contractor's witness testified that "the revised drawing also included changes outside the cloud." The subcontractor priced the clouded area and assumed the rest of the sheet was unchanged.</p>
+          <p>The trial court found that "Pitt's assertions about 'clouding' on the Revised Drawings did not excuse it", and that the subcontractor "had a responsibility to review all communication from Young, particularly revised drawings." It held that the subcontractor breached the contract first, by not working the revised drawing into its scope and by not staffing the job. The Tennessee Court of Appeals affirmed in October 2026, leaving about $500,000 in damages plus attorney's fees in place (<a href="https://app.midpage.ai/document/young-contracting-se-inc-v--c547e175-9708-44ef-bf8d-3c912e16c1c4" rel="noopener">Young Contracting/SE v. Pitt Excavating</a>).</p>
+          <p>Construction lawyer Matthew DeVries summed it up: "A cloud may help you find a change, but don't assume it defines the change" (<a href="https://www.bestpracticesconstructionlaw.com/2026/10/articles/legal-trends/case-law/the-drawing-changed-did-you-catch-it-a-hard-lesson-for-contractors-about-revised-plans/" rel="noopener">Best Practices Construction Law, October 2026</a>).</p>
+          <p>The case was between a contractor and its sub, so it says nothing about an architect's liability. It does show how people downstream read your revisions: many treat the clouds as the full list of changes. A written list of what changed on each sheet gives them something better to work from.</p>
+
+          <h2>Where mix-ups come from</h2>
+          <p>The practitioner threads below keep coming back to the same few causes:</p>
+          <ul>
+            <li><strong>Sheets sent outside a formal issue.</strong> A revised sheet or sketch goes out by email, and the sheet index never hears about it. The Tennessee revision went out by email, and the sub said it never got the full drawing.</li>
+            <li><strong>Missed slip sheets.</strong> When only changed sheets are reissued, someone has to swap them into every printed and saved set. One engineer on Eng-Tips said missed slip sheets have left teams with mismatched sets (<a href="https://www.eng-tips.com/threads/drawing-revisions-by-project-or-by-sheet.492979/post-8783374" rel="noopener">Eng-Tips, 2022</a>).</li>
+            <li><strong>Consultants on their own schemes.</strong> Another engineer in that thread argued that revisions should match across all the design disciplines, so one consultant's reissue doesn't leave the others out of step.</li>
+            <li><strong>Changes that live in RFI answers.</strong> A sketch attached to an RFI answer changes the work, but the drawings only catch up if someone carries it into the next revision.</li>
+          </ul>
+          <p>Most of these are about people more than drawings. That matches what we've heard in our own early research with small firms: keeping staff, clients, consultants and contractors in step was a bigger day-to-day pain than fees. It's an early finding, and we're still testing it.</p>
+
+          <h2>What practitioners say they do</h2>
+          <p>Architects and engineers have traded advice on this for years in public forums. A few habits come up again and again:</p>
+          <ul>
+            <li><strong>Cloud every change on an addendum, and describe it.</strong> Sean Catherall, AIA, clouds every change on bid addenda to avoid confusing bidders and to speed up plan review backchecks. His office uses one revision number per reissue, a short line in the revision block, and the full description in the addendum write-up. Michael Hoffmeyer, AIA, agreed: the architect knows where the changes are, but "for everyone else it would be like 'where's Waldo'." Angel Saqui, AIA, put the goal simply: "The idea is to tell the story of what was altered" (<a href="https://communityhub.aia.org/discussion/bubbling-drawing-sheet-changes-for-addenda" rel="noopener">AIA Community Hub, 2022</a>).</li>
+            <li><strong>Pick one numbering scheme and keep a sheet list.</strong> Engineers on <a href="https://www.eng-tips.com/threads/drawing-revisions-by-project-or-by-sheet.492979/post-8783374" rel="noopener">Eng-Tips</a> split between numbering revisions per sheet and per project. On large sets, one office provides "a sheet list (table of contents)" showing each sheet's current revision and date. Another poster's rule: "always use drawing/document issue records, no matter the size of project." The engineer who started the thread came round to reissuing the complete set each time, so everyone has the latest package.</li>
+            <li><strong>Keep bid and construction changes apart.</strong> In a <a href="https://www.eng-tips.com/threads/revisions-reissues-pricing-sets-deltas-etc.467630" rel="noopener">2020 Eng-Tips thread</a>, one engineer restarts at Rev 0 for the issued-for-construction set and removes the old clouds at each issue. Another tracks addenda and bulletins separately from revisions, so contract changes are easy to trace.</li>
+            <li><strong>Delete a sheet on paper, so the old one can't hang around.</strong> When a sheet's scope is removed, Michael Katzin, AIA, suggests you "Issue the sheet one time only", with "Sheet Deleted" in the revision column and the change noted in the drawing list. James Spinola, AIA, adds an X through the drawing, a cloud and triangle, and a title block note saying the sheet is deleted, with the replacement sheet number if there is one. Scott Gaudineer, AIA, reminds you to check the other sheets that refer to it (<a href="https://communityhub.aia.org/discussion/removing-previously-issued-sheets-from-set" rel="noopener">AIA Community Hub, 2024</a>).</li>
+            <li><strong>Keep your own set current during construction, and agree who pays.</strong> Ellis Whitby, AIA, says architects who don't keep drawings updated during construction are "asking for trouble", because RFI answers have to rely on current documents. David Mentzer, AIA, says his firm issues a conformed set after bidding and keeps a posted set during construction. Gustavo Lima, AIA, accepts quick sketches only if each one is followed by a formal issue with a number, date and revision, or "we'll end up with chaos." If an owner's contract asks you to deliver updated sets, Joel Niemi, AIA, says that should be "clearly identified as an additional service, with appropriate compensation" (<a href="https://communityhub.aia.org/discussion/updating-the-cds-during-cca-phase" rel="noopener">AIA Community Hub, 2024</a>).</li>
+            <li><strong>File the issued version and leave it alone.</strong> A practice article from the Ontario Association of Architects notes that it "takes discipline to archive a file exactly as issued and to leave it alone," because stray edits can surface later in a claim. It also suggests issuing complete revised sheets with addenda, instead of partial sheets for the contractor to paste in (<a href="https://oaa.on.ca/knowledge-and-resources/practice-advisory-knowledge-base/practice-advisory-knowledge-base-detail/Issue--for-Construction-Documents" rel="noopener">OAA</a>).</li>
+          </ul>
+          <p>These are individual practitioners' views, shared in public. They aren't standards, and they sometimes disagree with each other. Your building department or client may also require a particular format for resubmittals.</p>
+
+          <h2>Checklist before every issue</h2>
+          <p>Run this each time drawings leave the office. Most items come from the sources above. The last three are our own suggestions.</p>
+          <ul class="checklist">
+            <li>The sheet index lists every sheet with its current revision number and date, and it goes out with this issue.</li>
+            <li>Every change that affects what gets built is clouded and tagged with this issue's number.</li>
+            <li>Each changed sheet has a new line in its revision block: number, short description, date.</li>
+            <li>A written note (addendum, bulletin or transmittal) lists each changed sheet and what changed on it, including changes that are hard to cloud.</li>
+            <li>Before sending, each revised sheet has been compared against the version last issued, so nothing changed outside the clouds by accident.</li>
+            <li>Old clouds are cleared or kept according to one office rule, applied the same way across the set.</li>
+            <li>Deleted sheets are issued once, marked deleted, and noted in the sheet index, and sheets that referred to them are updated.</li>
+            <li>Consultant sheets in this issue carry the same issue number and date as yours.</li>
+            <li>A copy of the set is filed exactly as issued, apart from the working files.</li>
+            <li>One person owns the sheet index and sends every issue, so no sheet goes out by email on its own. <span class="ours">(Our suggestion.)</span></li>
+            <li>Every RFI answer or sketch that changes the work is logged against the next revision, so it doesn't live only in an email. <span class="ours">(Our suggestion.)</span></li>
+            <li>The contractor confirms the superseded sheets are out of the field set. A201 &sect;3.11 already asks them to keep the documents at the site "marked currently to indicate field changes." <span class="ours">(Our suggestion.)</span></li>
+          </ul>
+
+          <h2>Worked example</h2>
+          <p>A sample project, made up to show the steps: a small office fit-out that was issued for construction as Rev 0.</p>
+          <ol>
+            <li><strong>The change.</strong> The client asks to move the conference room door 3 feet east. That moves door 104 on plan sheet A-101, changes the interior elevation on A-401, and means door 104 needs a different hardware set on the door schedule, A-601.</li>
+            <li><strong>Find everything it touches.</strong> Search the set for door 104 before drawing anything. The hardware change on A-601 is the one most likely to be missed, because nobody will look at the door schedule when they see a moved door on the plan.</li>
+            <li><strong>Mark it.</strong> Cloud the door on A-101, elevation 2 on A-401, and the door 104 row on A-601. Add delta 1 next to each cloud, and a revision block line on all three sheets: "1. Conference room door relocated. See Bulletin 1." with the date.</li>
+            <li><strong>Write it down.</strong> Bulletin 1 lists each sheet: "A-101: door 104 moved 3 ft east. A-401: elevation 2 updated to match. A-601: door 104 hardware changed from set 3 to set 4."</li>
+            <li><strong>Update the index.</strong> A-101, A-401 and A-601 now show Rev 1 with today's date. Every other sheet stays at Rev 0.</li>
+            <li><strong>Send and file.</strong> Send the bulletin, the three sheets and the updated index together. File a copy exactly as sent, and ask the contractor to confirm the old A-101, A-401 and A-601 are out of the field set.</li>
+          </ol>
+          <p>Most of the time in this example goes into steps 2 and 4: finding everything one change touches, and writing it down so nobody has to guess from the clouds.</p>
+
+          <h2>What we don't know</h2>
+          <ul>
+            <li><strong>How often this goes wrong.</strong> We didn't find a reliable published figure for how much work gets built from superseded sheets, so we don't quote one.</li>
+            <li><strong>Which convention is best.</strong> Per-sheet or per-project numbering, clearing or keeping old clouds: practitioners disagree, and we found no single standard that all firms follow.</li>
+            <li><strong>What your contract says.</strong> The Tennessee case turned on its own subcontract, which required work to the drawings "as amended from time to time." Owner contracts may also ask you to keep or deliver updated sets. This page isn't legal advice.</li>
+            <li><strong>How firms like yours handle it.</strong> Our research with small firms is early, and we haven't measured how long a revision issue takes in practice.</li>
+          </ul>
+
+          <div class="product-box">
+            <h2>Where Specloop fits</h2>
+            <p>Specloop is an AI agent for spec coordination. It runs review rounds with your engineers, the contractor and the client, merges their comments into one list, and issues each revision with a change log of what changed and who decided. If writing down what changed is the step that slips, <a href="/specloop/">see how Specloop works</a>.</p>
+          </div>
+
+          <h2>Sources</h2>
+          <ul>
+            <li><a href="https://app.midpage.ai/document/young-contracting-se-inc-v--c547e175-9708-44ef-bf8d-3c912e16c1c4" rel="noopener">Young Contracting/SE, Inc. v. Pitt Excavating, LLC</a>, Court of Appeals of Tennessee, No. M2025-01651-COA-R3-CV, October 2026</li>
+            <li>Matthew J. DeVries, <a href="https://www.bestpracticesconstructionlaw.com/2026/10/articles/legal-trends/case-law/the-drawing-changed-did-you-catch-it-a-hard-lesson-for-contractors-about-revised-plans/" rel="noopener">The Drawing Changed. Did You Catch It? A Hard Lesson for Contractors About Revised Plans</a>, Best Practices Construction Law, October 2026</li>
+            <li><a href="https://communityhub.aia.org/discussion/bubbling-drawing-sheet-changes-for-addenda" rel="noopener">Bubbling drawing sheet changes for addenda</a>, AIA Community Hub, Practice Management discussion, October to November 2022</li>
+            <li><a href="https://communityhub.aia.org/discussion/removing-previously-issued-sheets-from-set" rel="noopener">Removing previously issued sheets from set</a>, AIA Community Hub, Practice Management discussion, April 2024</li>
+            <li><a href="https://communityhub.aia.org/discussion/updating-the-cds-during-cca-phase" rel="noopener">Updating the CDs during CCA phase</a>, AIA Community Hub, Construction Contract Administration discussion, November 2024</li>
+            <li><a href="https://www.eng-tips.com/threads/drawing-revisions-by-project-or-by-sheet.492979/post-8783374" rel="noopener">Drawing revisions by project or by sheet</a>, Eng-Tips forum, March 2022</li>
+            <li><a href="https://www.eng-tips.com/threads/revisions-reissues-pricing-sets-deltas-etc.467630" rel="noopener">Revisions, reissues, pricing sets, deltas, etc</a>, Eng-Tips forum, April 2020</li>
+            <li><a href="https://forums.autodesk.com/t5/revit-architecture-forum/when-do-i-use-revision-clouds/m-p/8765609" rel="noopener">When do I use revision clouds?</a>, Autodesk Community, Revit Architecture forum, 2019 to 2023</li>
+            <li>US Army Engineer Research and Development Center, <a href="https://www.wbdg.org/FFC/AECCAD/ERDC_ITL_SR_23_1_2023.pdf" rel="noopener">A/E/C Graphics Standard, Release 2.2</a> (ERDC/ITL SR-23-1), August 2023, Section 7</li>
+            <li>Ontario Association of Architects, <a href="https://oaa.on.ca/knowledge-and-resources/practice-advisory-knowledge-base/practice-advisory-knowledge-base-detail/Issue--for-Construction-Documents" rel="noopener">Issued for Construction Documents</a>, practice advisory article, updated 2020</li>
+            <li>AIA Document A201-2017, General Conditions of the Contract for Construction, &sect;&sect;1.1.1 and 3.11, <a href="https://www.rochesternh.gov/sites/g/files/vyhlif9211/f/bids/att_3_a201_2017_sample.pdf" rel="noopener">sample copy published with a public bid</a></li>
+          </ul>
+          <p class="pencil">Published December 17, 2026 by Design Lab.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-foot">
+    <div class="title-block">
+      <div class="tb-name"><span class="lockup"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v26H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l7 13H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="wordmark">Specloop</span></span><br><span class="pencil">The agent that runs your spec reviews. By <a href="/">Design Lab</a>.</span></div>
+      <div><small>Office</small>Design Strategy Lab LLC<br>New York</div>
+      <div><small>Contact</small><a href="mailto:hello@designlab.fyi">hello@designlab.fyi</a><br><a href="/terms/">Terms</a></div>
+      <div><small>Privacy</small><a href="/privacy/">How your data is handled</a></div>
+      <div><small>Issued</small>2026</div>
+    </div>
+  </footer>
+</body>
+</html>
