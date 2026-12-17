@@ -23,8 +23,6 @@ on:
   schedule:
     - cron: '0 13 * * 1'   # Mondays 13:00 UTC (8 AM New York in winter)
   workflow_dispatch:
-  push:
-    branches: [ search-report ]   # TEMP: plumbing test, removed before merge
 
 permissions:
   contents: read
