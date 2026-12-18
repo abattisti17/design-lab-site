@@ -80,3 +80,19 @@ Products are endorsed brands: the product name leads, "by Design Lab" is a small
   `<svg viewBox="0 0 32 32"><path d="M7 3h18v22H7zM15 3v22M15 11h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 28h26" stroke="currentColor" stroke-width="4"/></svg>`
 - Favicon: the mark, black on a white rounded square (`assets/mullion/`).
 - Page: designlab.fyi/architecture/. Stripe statement descriptor: DESIGNLAB* MULLION.
+
+### Specloop
+
+- Name: Specloop. Descriptor: "The agent that runs your spec reviews." (the footer line on every Specloop page).
+- Mark: a sheet outline with a revision delta (triangle) inside it.
+  `<svg viewBox="0 0 32 32"><path d="M7 3h18v26H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l7 13H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`
+- Favicon: the mark, black on a white rounded square (`assets/specloop/`: `favicon.svg`, `favicon-32.png`, `favicon-180.png`). The pages link only the SVG for now.
+- Social image: `assets/img/og-specloop.png`.
+- Pages: designlab.fyi/specloop/ and its guides under /specloop/.
+
+## LinkedIn company page
+
+Files in `brand/linkedin/`, outside `designlab_html/`, so they are never uploaded to the site. Rebuild with `python3 tools/build_brand_files.py`.
+
+- Logo: `design-lab-logo-400.png` (400x400), `@2x` at 800x800, SVG source. Same as the favicon: white "DL" on black.
+- Banner: `design-lab-banner-1128x191.png` (1128x191), `@2x` at 2256x382, SVG source. Grid paper with a title block: Design Lab, Specloop, Mullion, each with its descriptor. The block sits right of center so LinkedIn's logo never covers it.
