@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Specloop: AI Spec Coordination Agent for Architects</title>
-  <meta name="description" content="Specloop is an AI agent for spec coordination. It runs specification review rounds with engineers, the QS, the contractor and the client, merges their comments and answers bidder questions at tender. Built for architects." />
+  <meta name="description" content="Specloop is an AI agent for spec coordination. It runs specification review rounds with engineers, the cost estimator, the contractor and the client, merges their comments and drafts bid addenda for your sign-off. Built for architects." />
   <link rel="canonical" href="https://designlab.fyi/specloop/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Specloop by Design Lab" />
   <meta property="og:url" content="https://designlab.fyi/specloop/" />
   <meta property="og:title" content="Specloop: AI spec coordination for architects" />
-  <meta property="og:description" content="Specloop is an AI agent for spec coordination. It runs specification review rounds with engineers, the QS, the contractor and the client, merges their comments and answers bidder questions at tender. Built for architects." />
+  <meta property="og:description" content="Specloop is an AI agent for spec coordination. It runs specification review rounds with engineers, the cost estimator, the contractor and the client, merges their comments and drafts bid addenda for your sign-off. Built for architects." />
   <meta property="og:image" content="https://designlab.fyi/assets/img/og-specloop.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -26,7 +26,7 @@
   "url": "https://designlab.fyi/specloop/",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
-  "description": "Specloop is an AI agent for spec coordination. It runs specification review rounds with engineers, the QS, the contractor and the client, merges their comments and answers bidder questions at tender. Built for architects.",
+  "description": "Specloop is an AI agent for spec coordination. It runs specification review rounds with engineers, the cost estimator, the contractor and the client, merges their comments and drafts bid addenda for your sign-off. Built for architects.",
   "audience": {
     "@type": "BusinessAudience",
     "audienceType": "Architects and specification writers"
@@ -47,13 +47,13 @@
     "Spec review rounds by discipline",
     "Merges contractor and consultant comments on the spec",
     "Flags conflicting comments for the architect",
-    "Gets spec changes priced by the QS",
+    "Gets spec changes priced by your cost estimator",
     "Issues revisions with a change log",
-    "Answers tender Q&A and bidder questions from the spec",
+    "Drafts answers to bidder questions from the spec, issued to every bidder by addendum",
     "Drafts addenda",
-    "Works with CSI MasterFormat, NBS and Word"
+    "Works with CSI MasterFormat, MasterSpec, SpecLink and Word"
   ],
-  "keywords": "spec coordination, spec review, specification management, tender Q&A, bidder questions, construction specifications, architects"
+  "keywords": "spec coordination, spec review, specification management, bid questions, bidder questions, addenda, construction specifications, architects"
 }
   </script>
   <script type="application/ld+json">
@@ -66,7 +66,7 @@
       "name": "What is spec coordination?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Spec coordination is getting one specification reviewed and agreed by everyone on a project: the architect, the structural and MEP engineers, the quantity surveyor or cost consultant, the contractor and the client. Specloop runs that loop for the architect."
+        "text": "Spec coordination is getting one specification reviewed and agreed by everyone on a project: the architect, the structural and MEP engineers, the cost estimator, the general contractor and the client. Specloop runs that loop for the architect."
       }
     },
     {
@@ -74,7 +74,7 @@
       "name": "Does Specloop write the spec?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You write the spec. Specloop manages it from the first draft on: review rounds, comments, pricing changes, revisions and tender questions."
+        "text": "You write the spec. Specloop manages it from the first draft on: review rounds, comments, pricing changes, revisions and bidder questions."
       }
     },
     {
@@ -87,7 +87,7 @@
     },
     {
       "@type": "Question",
-      "name": "Does it replace NBS, MasterSpec or Word?",
+      "name": "Does it replace MasterSpec, SpecLink or Word?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "You draft in what you use today and upload your spec once. From then on Specloop keeps the master copy and makes every change, so there's one version. You can export to Word or PDF any time."
@@ -98,7 +98,7 @@
       "name": "Who is responsible for the spec?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You are, as today. Specloop only accepts the kinds of change you allow, and you sign off every issued revision."
+        "text": "You are, as today. Specloop only puts the kinds of change you allow into the draft. Nothing is issued, no revision and no addendum, without your sign-off."
       }
     },
     {
@@ -106,15 +106,15 @@
       "name": "Do reviewers need an account?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Engineers, the QS, the contractor and the client reply by email or send a marked-up PDF."
+        "text": "No. Engineers, the cost estimator, the contractor and the client reply by email or send a marked-up PDF."
       }
     },
     {
       "@type": "Question",
-      "name": "Does it work for tenders and bids?",
+      "name": "Does it work during bidding?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. During bidding it answers bidder questions from the spec, sends you the ones it can't answer and drafts the addendum."
+        "text": "Yes. During bidding it drafts answers to bidder questions from the spec and sends you the ones it can't answer. Every answer goes into an addendum issued to all bidders once you sign off, so no bidder gets a private answer."
       }
     }
   ]
@@ -209,7 +209,7 @@
           <div class="hero-copy">
             <p class="for-whom">For project architects and spec writers running jobs with four or more consultants</p>
             <h1>Your spec review rounds, run by an agent. <span class="h1-plain">Specification coordination software for architects</span></h1>
-            <p class="lead">Specloop is an AI agent for spec coordination. It sends each consultant only their sections, chases the late ones, merges every comment, gets changes priced by your QS and issues the next revision with a change log. You only see the conflicts.</p>
+            <p class="lead">Specloop is an AI agent for spec coordination. It sends each consultant only their sections, chases the late ones, merges every comment, gets changes priced by your cost estimator and drafts the next revision with a change log. You only see the conflicts, and nothing is issued without your sign-off.</p>
             <div class="cta">
               <div class="cta-pay"><a class="btn btn-primary btn-block" href="#join">Request access</a></div>
               <p><b>Your first project is free.</b> No card needed. <a href="/go/spec1-call-top/">Or book 20 minutes to see it on your spec.</a></p>
@@ -233,10 +233,10 @@
                 <div class="app-main">
                   <div class="app-title"><span class="ui-rev">C</span><b>Rev C review round</b><span>Closes Fri, Jan 9</span></div>
                   <div class="ui-barrow"><div class="ui-meta"><span>5 of 6 reviewers replied</span><span>Day 4 of 5</span></div><div class="ui-bar"><span class="fill" style="width:83%"></span></div></div>
-                  <div class="ui-row"><span class="person"><span class="av">DO</span><span><b>Dana Okafor</b><span class="ui-sub">Structural, 2 sections</span></span></span><span class="ui-tag">Replied</span></div>
+                  <div class="ui-row"><span class="person"><span class="av">DO</span><span><b>Dana Okafor</b><span class="ui-sub">Structural, 3 sections</span></span></span><span class="ui-tag">Replied</span></div>
                   <div class="ui-row"><span class="person"><span class="av">RP</span><span><b>Raj Patel</b><span class="ui-sub">MEP, 12 sections</span></span></span><span class="ui-tag">Replied</span></div>
-                  <div class="ui-row"><span class="person"><span class="av">LK</span><span><b>Lena Kowal</b><span class="ui-sub">Fire, 2 sections</span></span></span><span class="ui-tag red">Chased twice</span></div>
-                  <div class="ui-row"><span class="person"><span class="av">SB</span><span><b>Sam Byrne</b><span class="ui-sub">QS, pricing 6 changes</span></span></span><span class="ui-tag">Replied</span></div>
+                  <div class="ui-row"><span class="person"><span class="av">LK</span><span><b>Lena Kowal</b><span class="ui-sub">Fire protection, 2 sections</span></span></span><span class="ui-tag red">Chased twice</span></div>
+                  <div class="ui-row"><span class="person"><span class="av">SB</span><span><b>Sam Byrne</b><span class="ui-sub">Estimator, pricing 6 changes</span></span></span><span class="ui-tag">Replied</span></div>
                   <div class="ui-row"><span class="person"><span class="av">JT</span><span><b>Jo Tran</b><span class="ui-sub">Contractor, 1 substitution</span></span></span><span class="ui-tag">Replied</span></div>
                   <div class="ui-row"><span class="person"><span class="av">CL</span><span><b>City Library</b><span class="ui-sub">Client, finishes</span></span></span><span class="ui-tag">Replied</span></div>
                   <div class="ui-row total"><span>41 comments merged</span><span class="v">3 need you</span></div>
@@ -257,7 +257,7 @@
           <h2>Why review rounds drag</h2>
           <ul>
             <li>One spec, eight people, one inbox. Comments come back as marked-up PDFs, emails and phone calls, and someone in your office retypes them.</li>
-            <li>A change in one section breaks another. The contractor's cheaper door doesn't meet the fire engineer's rating, and nobody sees it until bids come in.</li>
+            <li>A change in one section breaks another. The contractor's cheaper door doesn't meet the fire protection engineer's rating, and nobody sees it until bids come in.</li>
             <li>Chasing late reviewers is a job nobody was hired for, so the round closes when the last person gets to it.</li>
           </ul>
         </div>
@@ -305,22 +305,22 @@
               </div>
             </div>
             <h3>Conflicts come to you as one decision</h3>
-            <p>When two people's changes don't fit together, Specloop shows you both sides, the cost from your QS and a suggested fix. Routine fixes go in under rules you set once.</p>
+            <p>When two people's changes don't fit together, Specloop shows you both sides, the cost from your estimator and a suggested fix. Routine fixes, like a typo or a section number, go into the draft under rules you set once. You still sign off the revision before it goes out.</p>
           </li>
           <li>
             <div class="plate" aria-label="Screen: bidder questions answered from the spec">
               <div class="app">
                 <div class="app-bar"><span class="app-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M7 3h18v26H7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 10l7 13H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Specloop</span><span class="app-crumb">Riverside Branch Library / <b>Bidder questions</b></span><span class="av">MH</span></div>
                 <div class="app-main">
-                  <div class="app-tabs"><span class="on">Open 2</span><span>Answered 14</span><span>Addenda 1</span></div>
-                  <div class="ui-q"><p><b>Harbor Mechanical</b> asked: Does testing and balancing need an independent agency?</p><p class="a">Yes, per 23 05 93, part 1.4. <span class="ui-tag">Answered from spec</span></p></div>
+                  <div class="app-tabs"><span class="on">Open 2</span><span>Drafted 14</span><span>Addenda 1</span></div>
+                  <div class="ui-q"><p><b>Harbor Mechanical</b> asked: Does testing and balancing need an independent agency?</p><p class="a">Yes, per 23 05 93, part 1.4. <span class="ui-tag">Drafted from spec</span></p></div>
                   <div class="ui-q"><p><b>Northline Builders</b> asked: Can we offer an equal to the specified air handler?</p><p class="a">Goes through the substitution process. <span class="ui-tag red">Needs you</span></p></div>
-                  <div class="ui-q"><p>Addendum 2 is drafted with 4 items. Bids close January 30.</p><div class="ui-btns"><span class="ui-btn">Review addendum</span></div></div>
+                  <div class="ui-q"><p>Addendum 2 is drafted with 4 answers. Once you sign off, it goes to every bidder. Bids close January 30.</p><div class="ui-btns"><span class="ui-btn">Review addendum</span></div></div>
                 </div>
               </div>
             </div>
-            <h3>Bidder questions answered from the spec</h3>
-            <p>During bidding the same loop runs on bidder questions. Specloop answers what the spec already says, sends you the rest, and drafts the addendum for your sign-off.</p>
+            <h3>Bidder questions answered by addendum</h3>
+            <p>During bidding the same loop runs on bidder questions. Specloop drafts answers from what the spec already says and sends you the rest. Every answer goes into an addendum that, once you sign off, is issued to every bidder. No bidder gets a private answer.</p>
           </li>
           <li>
             <div class="plate" aria-label="Screen: the change log for an issued revision">
@@ -332,7 +332,7 @@
                   <div class="ui-row"><span>23 05 93 Testing agency clarified<span class="ui-sub">Harbor Mechanical asked</span></span><span class="ui-tag">From spec</span></div>
                   <div class="ui-row"><span>09 65 13 Rubber base color<span class="ui-sub">City Library asked</span></span><span class="ui-tag ink">You approved</span></div>
                   <div class="ui-row"><span>05 50 00 Railing finish reference<span class="ui-sub">Dana Okafor</span></span><span class="ui-tag muted">Your rules</span></div>
-                  <div class="ui-row total"><span>17 changes</span><span class="v">Download Word, PDF</span></div>
+                  <div class="ui-row total"><span>4 of 17 changes shown</span><span class="v">Download Word, PDF</span></div>
                 </div>
               </div>
             </div>
@@ -349,9 +349,9 @@
           <h2 id="how-title">How it works</h2>
           <ol class="steps">
             <li><div><b>Upload your spec and team list</b><span>Word, PDF or an export from your spec software, plus who reviews what. From then on, Specloop keeps the master copy.</span></div></li>
-            <li><div><b>Set your rules</b><span>Decide what Specloop may accept on its own, and what always comes to you.</span></div></li>
+            <li><div><b>Set your rules</b><span>Decide which routine fixes Specloop may put in the draft on its own, and what always comes to you first.</span></div></li>
             <li><div><b>It runs the round</b><span>Sections go out, replies come in, late reviewers get chased, changes get priced.</span></div></li>
-            <li><div><b>You approve and it issues</b><span>You sign off the conflicts. Specloop issues the revision to everyone with the change log.</span></div></li>
+            <li><div><b>You approve and it issues</b><span>You review the conflicts and sign off the revision. Only then does Specloop issue it to everyone with the change log.</span></div></li>
           </ol>
         </div>
       </div>
@@ -365,13 +365,13 @@
             <h3>Spec review rounds</h3>
             <p>Each round goes out by discipline with a due date. Specloop chases late reviewers and closes the round when every section is back.</p>
             <h3>Contractor and consultant comments on the spec</h3>
-            <p>Engineers, the QS, the contractor and the client reply by email or with a marked-up PDF. Specloop merges every comment into one master copy and flags the ones that conflict.</p>
+            <p>Engineers, the cost estimator, the contractor and the client reply by email or with a marked-up PDF. Specloop merges every comment into one master copy and flags the ones that conflict.</p>
             <h3>Specification management across revisions</h3>
             <p>There is one master copy, every change is logged, and each revision you issue carries a change log you signed off.</p>
-            <h3>Tender Q&amp;A and bidder questions</h3>
-            <p>During bidding, Specloop answers bidder questions from the spec, sends you the ones it can't answer and drafts the addendum.</p>
-            <h3>Works with CSI MasterFormat, NBS and Word</h3>
-            <p>Upload a spec organized by MasterFormat sections, written in NBS or kept in Word. Export to Word or PDF any time.</p>
+            <h3>Bidder questions and addenda</h3>
+            <p>During bidding, Specloop drafts answers to bidder questions from the spec and sends you the ones it can't answer. Answers go out in an addendum to every bidder, after you sign off.</p>
+            <h3>Works with CSI MasterFormat, MasterSpec, SpecLink and Word</h3>
+            <p>Upload a spec organized by MasterFormat sections, exported from MasterSpec or SpecLink, or kept in Word. Export to Word or PDF any time.</p>
           </div>
         </div>
       </div>
@@ -386,7 +386,7 @@
             <li><b>First project:</b> free</li>
             <li><b>Project:</b> $390 a month per live project</li>
             <li><b>Practice:</b> $1,500 a month for up to 10 live projects</li>
-            <li><b>Reviewers</b> are always free: engineers, QS, contractor, client</li>
+            <li><b>Reviewers</b> are always free: engineers, cost estimator, contractor, client</li>
             <li><b>No card</b> needed to start</li>
           </ul>
           <div class="cta">
@@ -432,13 +432,13 @@
         <div class="split">
           <h2 id="faq-title">Questions</h2>
           <div class="faq">
-            <details><summary>What is spec coordination?</summary><p>Spec coordination is getting one specification reviewed and agreed by everyone on a project: the architect, the structural and MEP engineers, the quantity surveyor or cost consultant, the contractor and the client. Specloop runs that loop for the architect.</p></details>
-            <details><summary>Does Specloop write the spec?</summary><p>You write the spec. Specloop manages it from the first draft on: review rounds, comments, pricing changes, revisions and tender questions.</p></details>
+            <details><summary>What is spec coordination?</summary><p>Spec coordination is getting one specification reviewed and agreed by everyone on a project: the architect, the structural and MEP engineers, the cost estimator, the general contractor and the client. Specloop runs that loop for the architect.</p></details>
+            <details><summary>Does Specloop write the spec?</summary><p>You write the spec. Specloop manages it from the first draft on: review rounds, comments, pricing changes, revisions and bidder questions.</p></details>
             <details><summary>How do I get started?</summary><p>Request access with your work email. We set up your first project with you on a short call, using your spec and your team list.</p></details>
-            <details><summary>Does it replace NBS, MasterSpec or Word?</summary><p>You draft in what you use today and upload your spec once. From then on Specloop keeps the master copy and makes every change, so there's one version. You can export to Word or PDF any time.</p></details>
-            <details><summary>Who is responsible for the spec?</summary><p>You are, as today. Specloop only accepts the kinds of change you allow, and you sign off every issued revision.</p></details>
-            <details><summary>Do reviewers need an account?</summary><p>No. Engineers, the QS, the contractor and the client reply by email or send a marked-up PDF.</p></details>
-            <details><summary>Does it work for tenders and bids?</summary><p>Yes. During bidding it answers bidder questions from the spec, sends you the ones it can't answer and drafts the addendum.</p></details>
+            <details><summary>Does it replace MasterSpec, SpecLink or Word?</summary><p>You draft in what you use today and upload your spec once. From then on Specloop keeps the master copy and makes every change, so there's one version. You can export to Word or PDF any time.</p></details>
+            <details><summary>Who is responsible for the spec?</summary><p>You are, as today. Specloop only puts the kinds of change you allow into the draft. Nothing is issued, no revision and no addendum, without your sign-off.</p></details>
+            <details><summary>Do reviewers need an account?</summary><p>No. Engineers, the cost estimator, the contractor and the client reply by email or send a marked-up PDF.</p></details>
+            <details><summary>Does it work during bidding?</summary><p>Yes. During bidding it drafts answers to bidder questions from the spec and sends you the ones it can't answer. Every answer goes into an addendum issued to all bidders once you sign off, so no bidder gets a private answer.</p></details>
           </div>
         </div>
       </div>
