@@ -96,49 +96,46 @@ def logo():
 
 
 def banner():
-    W, H = 1128, 191
+    # LinkedIn's Page cover is 4200x700 (6:1). Drawn on a 1200x200 canvas and
+    # rendered at 3.5x. The cropper can trim the top, bottom and sides, so all
+    # text sits in the middle half, right of LinkedIn's logo (bottom left).
+    W, H, K = 1200, 200, 3.5
     parts = [f'<rect width="{W}" height="{H}" fill="{GRID_BG}"/>']
     for gx in range(0, W + 1, 24):
         parts.append(f'<path d="M{gx + .5} 0V{H}" stroke="{GRID_LINE}" stroke-width="1"/>')
-    for gy in range(0, H + 1, 24):
+    for gy in range(4, H + 1, 24):
         parts.append(f'<path d="M0 {gy + .5}H{W}" stroke="{GRID_LINE}" stroke-width="1"/>')
 
-    # Title block, like the one at the foot of a drawing sheet. It sits right of
-    # center so LinkedIn's logo (bottom left on desktop) never covers it.
-    bx, by, bw, bh = 336, 36, 768, 119
-    c1, c2 = 328, 220  # cell widths; third cell takes the rest
+    # Title block, like the one at the foot of a drawing sheet.
+    bx, by, bw, bh = 372, 50, 756, 100
+    c1, c2 = 316, 220  # cell widths; third cell takes the rest
     x1, x2 = bx + c1, bx + c1 + c2
     parts.append(f'<rect x="{bx + .5}" y="{by + .5}" width="{bw}" height="{bh}" fill="{PAPER}" stroke="{INK}" stroke-width="1"/>')
     parts.append(f'<path d="M{x1 + .5} {by}V{by + bh}M{x2 + .5} {by}V{by + bh}" stroke="{INK}" stroke-width="1"/>')
 
-    pad = 24
-    t, _ = text("Design Lab", bx + pad, by + 54, 40, 125, 750, -0.02)
-    parts.append(t)
-    t, _ = text("Focused software for", bx + pad, by + 80, 14, 100, 400, 0, PENCIL)
-    parts.append(t)
-    t, _ = text("architecture firms.", bx + pad, by + 100, 14, 100, 400, 0, PENCIL)
-    parts.append(t)
+    pad = 20
+    for args in (("Design Lab", bx + pad, by + 44, 34, 125, 750, -0.02),
+                 ("Focused software for architecture firms.", bx + pad, by + 66, 13, 100, 400, 0, PENCIL),
+                 ("designlab.fyi", bx + pad, by + 84, 13, 100, 500, 0, INK)):
+        parts.append(text(*args)[0])
 
     def product(x, name, m, line1, line2):
-        out = [mark(m, x + pad, by + 24, 22)]
-        t, _ = text(name, x + pad + 30, by + 42, 22, 125, 750, -0.02)
-        out.append(t)
-        t, _ = text(line1, x + pad, by + 80, 14, 100, 400, 0, PENCIL)
-        out.append(t)
-        t, _ = text(line2, x + pad, by + 100, 14, 100, 400, 0, PENCIL)
-        out.append(t)
+        out = [mark(m, x + pad, by + 19, 20)]
+        out.append(text(name, x + pad + 27, by + 35, 20, 125, 750, -0.02)[0])
+        out.append(text(line1, x + pad, by + 66, 13, 100, 400, 0, PENCIL)[0])
+        out.append(text(line2, x + pad, by + 84, 13, 100, 400, 0, PENCIL)[0])
         return out
 
     # Descriptors exactly as in each product page footer.
     parts += product(x1, "Specloop", SPECLOOP_MARK, "The agent that runs", "your spec reviews.")
     parts += product(x2, "Mullion", MULLION, "The Monday fee check for", "architecture firms.")
 
-    t, _ = text("designlab.fyi", bx + bw, by + bh + 22, 14, 100, 500, 0, INK, anchor="end")
-    parts.append(t)
-
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{int(W * K)}" height="{int(H * K)}" viewBox="0 0 {W} {H}">'
            + "".join(parts) + "</svg>")
-    save("design-lab-banner-1128x191", svg, W, H, scales=(1, 2))
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "design-lab-banner-4200x700.svg").write_text(svg)
+    cairosvg.svg2png(bytestring=svg.encode(), write_to=str(OUT / "design-lab-banner-4200x700.png"),
+                     output_width=int(W * K), output_height=int(H * K))
 
 
 def specloop_favicons():

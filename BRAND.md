@@ -95,4 +95,4 @@ Products are endorsed brands: the product name leads, "by Design Lab" is a small
 Files in `brand/linkedin/`, outside `designlab_html/`, so they are never uploaded to the site. Rebuild with `python3 tools/build_brand_files.py`.
 
 - Logo: `design-lab-logo-400.png` (400x400), `@2x` at 800x800, SVG source. Same as the favicon: white "DL" on black.
-- Banner: `design-lab-banner-1128x191.png` (1128x191), `@2x` at 2256x382, SVG source. Grid paper with a title block: Design Lab, Specloop, Mullion, each with its descriptor. The block sits right of center so LinkedIn's logo never covers it.
+- Banner: `design-lab-banner-4200x700.png` (4200x700, LinkedIn's current Page cover size), SVG source. Grid paper with a title block: Design Lab, Specloop, Mullion, each with its descriptor. All text sits in the middle half, right of center, because LinkedIn's cropper trims the edges and its logo covers the bottom left.
