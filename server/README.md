@@ -19,7 +19,7 @@ Every door page posts to `designlab_html/join/submit.php`. It saves one row per 
 - `ref_host`: the site they came from (for example google.com), host only
 - `landing`: the page path
 - `status`: starts as `new`. Change it by hand (contacted, called, deposit)
-- `notes`: free text
+- `notes`: free text. The guest application on `/show/` fills it with the applicant's name, firm, firm size and topic, one per line
 
 No IP addresses or browser details are stored.
 

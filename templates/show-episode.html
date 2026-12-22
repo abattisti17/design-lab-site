@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+  Episode page template for Running the Practice.
+  This file lives outside designlab_html/, so it is never deployed.
+  To publish an episode:
+    1. Copy it to designlab_html/show/<guest-slug>/index.html.
+    2. Replace every [bracketed] placeholder. Delete any section you don't need.
+    3. Remove the noindex line below.
+    4. Add the episode to the Episodes list on /show/, to sitemap.xml and to llms.txt.
+    5. Add go links in golinks.csv for each place the episode is shared (LinkedIn, Instagram, guest share kit), then run tools/build_golinks.py.
+  Privacy: the page links out to YouTube instead of embedding it, so the page itself
+  makes no requests to other companies (see the privacy page).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>[Guest name] on [the one idea of the episode] | Running the Practice</title>
+  <meta name="description" content="[Two sentence summary of the conversation.]" />
+  <link rel="canonical" href="https://designlab.fyi/show/[guest-slug]/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Design Lab" />
+  <meta property="og:url" content="https://designlab.fyi/show/[guest-slug]/" />
+  <meta property="og:title" content="[Guest name] on [the one idea] | Running the Practice" />
+  <meta property="og:description" content="[Two sentence summary.]" />
+  <meta property="og:image" content="https://designlab.fyi/assets/img/og-architecture.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/assets/favicon-180.png" />
+  <link rel="preload" href="/assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="/css/styles.css" rel="stylesheet" />
+  <link href="/css/site.css" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://designlab.fyi/show/[guest-slug]/",
+    "url": "https://designlab.fyi/show/[guest-slug]/",
+    "name": "[Guest name] on [the one idea]",
+    "datePublished": "[YYYY-MM-DD]",
+    "isPartOf": {"@type": "WebPage", "@id": "https://designlab.fyi/show/", "name": "Running the Practice"},
+    "about": {"@type": "Person", "name": "[Guest name]", "worksFor": {"@type": "Organization", "name": "[Firm name]", "url": "[https://firm website]"}}
+  }
+  </script>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="/">Design Lab</a>
+      <nav class="site-nav" aria-label="Show">
+        <a class="btn btn-outline btn-sm" href="/show/">Running the Practice</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>[Guest name] on [the one idea]<span class="h1-plain">Running the Practice, episode [n]</span></h1>
+        <p class="lead">[Two sentence summary: who the guest is, what their practice does, and the most useful thing they said.]</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="[https://www.youtube.com/watch?v=...]" rel="noopener">Watch on YouTube</a>
+          <p>[Length] minutes. Recorded [Month YYYY].</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" aria-labelledby="chapters-title">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="chapters-title">In this episode</h2>
+          <div class="prose">
+            <ul>
+              <li>[00:00] [Topic]</li>
+              <li>[00:00] [Topic]</li>
+              <li>[00:00] [Topic]</li>
+              <li>[00:00] [Topic]</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" aria-labelledby="quotes-title">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="quotes-title">Worth hearing</h2>
+          <div class="prose">
+            <blockquote><p>"[Quote from the episode.]"</p></blockquote>
+            <blockquote><p>"[Quote from the episode.]"</p></blockquote>
+            <blockquote><p>"[Quote from the episode.]"</p></blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" aria-labelledby="takeaways-title">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="takeaways-title">[What small firms can take from it]</h2>
+          <div class="prose">
+            <h3>[Idea one]</h3>
+            <p>[A short paragraph built on the episode, with a quote.]</p>
+            <h3>[Idea two]</h3>
+            <p>[A short paragraph.]</p>
+            <h3>[Idea three]</h3>
+            <p>[A short paragraph.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top" aria-labelledby="guest-title">
+      <div class="wrap">
+        <div class="founder">
+          <div>
+            <h2 id="guest-title">About [Guest name]</h2>
+            <p>[Role] at <a href="[https://firm website]" rel="noopener">[Firm name]</a>, a [size] person practice in [city]. [One more line about their work.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-flush-top">
+      <div class="wrap">
+        <div class="prose">
+          <p>Running the Practice is made by <a href="/">Design Lab</a>. We build tools for small architecture firms, like <a href="/specloop/">Specloop</a>. <a href="/show/">More episodes and how to be a guest</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-foot">
+    <div class="title-block">
+      <div class="tb-name"><span class="wordmark">Design Lab</span><br><span class="pencil">Running the Practice, an interview series</span></div>
+      <div><small>Office</small>Design Strategy Lab LLC<br>New York<br><a href="/about/">About us</a></div>
+      <div><small>Contact</small><a href="mailto:show@designlab.fyi">show@designlab.fyi</a><br><a href="/terms/">Terms</a></div>
+      <div><small>Privacy</small><a href="/privacy/">How your data is handled</a></div>
+      <div><small>Issued</small>2026</div>
+    </div>
+  </footer>
+</body>
+</html>
