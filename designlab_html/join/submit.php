@@ -65,6 +65,17 @@ $row = [
     'landing'  => text($return, 200),
 ];
 
+// Optional answers some forms ask for (for example the guest application on
+// /show/). Kept together in the notes column so the table stays the same.
+$answers = [];
+foreach (['name' => 100, 'firm' => 150, 'firm_size' => 40, 'topic' => 1000] as $field => $max) {
+    $value = text($_POST[$field] ?? null, $max);
+    if ($value !== null) {
+        $answers[] = $field . ': ' . $value;
+    }
+}
+$row['notes'] = $answers ? implode("\n", $answers) : null;
+
 if (!is_file($configPath)) {
     error_log('designlab signup: config not found at ' . $configPath);
     back($return . '?error=server#join');

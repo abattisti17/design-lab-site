@@ -13,6 +13,10 @@
 - [Reusing last project's spec: what goes wrong and how to clean it up](https://designlab.fyi/specloop/reusing-old-specs/): What goes wrong when a specification is copied forward from an earlier project (old products, outdated code and standard references, sections that don't apply, leftover text), what specifiers do about it, a cleanup checklist, and a worked example.
 - [How to manage drawing revisions so nobody builds from an old sheet](https://designlab.fyi/specloop/drawing-revisions/): How architects mark revisions with clouds, deltas and the revision block, a 2026 court case about changes outside the cloud, what practitioners do to keep one current set, a checklist to run before every issue, and a worked example.
 
+## Show
+
+- [Running the Practice](https://designlab.fyi/show/): An interview series with principals of small architecture firms about how the work actually gets run: winning projects, staffing, pricing and keeping a job on track. Season one is booking now, with recording in January and February 2027. Principals can apply to be a guest on the page.
+
 ## Company
 
 - [Design Lab](https://designlab.fyi/): Home page.
