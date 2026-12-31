@@ -144,6 +144,7 @@
               <input type="hidden" name="test" value="show-s1" />
               <input type="hidden" name="variant" value="a" />
               <input type="hidden" name="return" value="/show/" />
+              <input type="hidden" name="src" value="" />
               <input type="hidden" name="utm_source" value="" />
               <input type="hidden" name="utm_medium" value="" />
               <input type="hidden" name="utm_campaign" value="" />
@@ -192,6 +193,7 @@
       f.t.value = Date.now();
       var q = new URLSearchParams(location.search);
       ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (q.get(k)) f[k].value = q.get(k); });
+      if (q.get('src')) f.elements['src'].value = q.get('src');
       if (document.referrer && document.referrer.indexOf(location.host) === -1) f.ref.value = document.referrer;
       if (q.get('joined') === '1') {
         f.hidden = true;

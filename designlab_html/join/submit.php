@@ -32,6 +32,12 @@ $variant = slug($_POST['variant'] ?? null, 'a');
 $return  = '/' . trim(preg_replace('#[^a-z0-9/-]#', '', strtolower((string)($_POST['return'] ?? ''))), '/') . '/';
 $thanks  = '/join/thanks/?p=' . rawurlencode($page);
 
+// Our own placement tag (?src=, one per post, listing or batch) wins over
+// utm_source when both are present. Same column, so the table doesn't change.
+$src = slug($_POST['src'] ?? null, '');
+// Keep it on an error bounce, so a second try still counts for the right place.
+$keep = $src !== '' ? '&src=' . $src : '';
+
 // Spam: a hidden field people never see, and a too-fast submit. Bots get the
 // thanks page so they don't learn anything, but nothing is saved.
 $honeypot = trim((string)($_POST['website'] ?? ''));
@@ -43,7 +49,7 @@ if ($honeypot !== '' || $tooFast) {
 
 $email = strtolower(trim((string)($_POST['email'] ?? '')));
 if (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    back($return . '?error=email#join');
+    back($return . '?error=email' . $keep . '#join');
 }
 
 $refHost = null;
@@ -58,7 +64,7 @@ $row = [
     'cohort'   => $cohort,
     'test'     => $test,
     'variant'  => $variant,
-    'source'   => text($_POST['utm_source'] ?? null),
+    'source'   => $src !== '' ? $src : text($_POST['utm_source'] ?? null),
     'medium'   => text($_POST['utm_medium'] ?? null),
     'campaign' => text($_POST['utm_campaign'] ?? null),
     'ref_host' => $refHost,
@@ -78,7 +84,7 @@ $row['notes'] = $answers ? implode("\n", $answers) : null;
 
 if (!is_file($configPath)) {
     error_log('designlab signup: config not found at ' . $configPath);
-    back($return . '?error=server#join');
+    back($return . '?error=server' . $keep . '#join');
 }
 $config = require $configPath;
 
@@ -118,7 +124,7 @@ try {
     $db->prepare("INSERT INTO signups ($cols) VALUES ($marks)")->execute(array_values($row));
 } catch (Throwable $e) {
     error_log('designlab signup: ' . $e->getMessage());
-    back($return . '?error=server#join');
+    back($return . '?error=server' . $keep . '#join');
 }
 
 if (!empty($config['notify'])) {
