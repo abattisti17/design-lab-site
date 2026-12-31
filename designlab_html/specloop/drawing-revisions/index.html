@@ -169,5 +169,16 @@
       <div><small>Issued</small>2026</div>
     </div>
   </footer>
+  <script>
+    // Carry the ?src= tag from this guide to the Specloop page, so a signup there
+    // still shows which post or listing it came from. No cookies, nothing stored.
+    (function () {
+      var src = new URLSearchParams(location.search).get('src');
+      if (!src || !/^[a-z0-9-]{1,40}$/.test(src)) return;
+      document.querySelectorAll('a[href="/specloop/"]').forEach(function (a) {
+        a.href = '/specloop/?src=' + src;
+      });
+    })();
+  </script>
 </body>
 </html>
